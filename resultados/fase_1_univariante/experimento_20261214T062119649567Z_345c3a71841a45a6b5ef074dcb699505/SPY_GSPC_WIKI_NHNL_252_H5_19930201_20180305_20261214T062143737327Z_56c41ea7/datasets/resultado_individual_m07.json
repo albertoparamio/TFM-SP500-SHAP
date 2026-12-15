@@ -1,0 +1,3054 @@
+{
+  "esquema": {
+    "nombre": "tfm_resultado_individual_m07",
+    "version": "2.0.0",
+    "modulo_origen": "M06",
+    "modulo_destino": "M07",
+    "unidad_analisis": "EXPERIMENTO",
+    "periodo_estadistico": "DESCUBRIMIENTO",
+    "tipo_evaluacion": "IN_SAMPLE",
+    "separador_columnas_csv": "__",
+    "clasificaciones_admitidas": [
+      "SIGNIFICATIVO",
+      "DISCORDANTE",
+      "NO_SIGNIFICATIVO",
+      "NO_EVALUABLE"
+    ],
+    "bloques_obligatorios": [
+      "esquema",
+      "identificacion",
+      "dataset",
+      "diseno_temporal",
+      "diagnostico_predictor",
+      "estadisticos_objetivo",
+      "asociacion",
+      "regresion_ols",
+      "inferencia_hac",
+      "inferencia_ic_spearman",
+      "contrastes_hipotesis",
+      "terciles",
+      "monotonia",
+      "subperiodos",
+      "estabilidad_temporal",
+      "sombras_circulares",
+      "evaluacion_caracteristica",
+      "conformidad",
+      "trazabilidad"
+    ]
+  },
+  "identificacion": {
+    "identificador_experimento": "SPY_GSPC_WIKI_NHNL_252_H5_19930201_20180305_20261214T062143737327Z_56c41ea7",
+    "ejecucion_id": "18649eb199d142b2904db0cb7ca2089c",
+    "instrumento_analisis": "SPY",
+    "instrumento_predictor": "GSPC",
+    "abreviatura_caracteristica": "WIKI_NHNL",
+    "caracteristica": "WIKI_NHNL_252",
+    "parametros_caracteristica": [
+      252
+    ],
+    "horizonte_h": 5,
+    "fecha_creacion_utc": "2026-12-14T06:21:43.737327+00:00",
+    "variable_x": "x_GSPC_WIKI_NHNL_252_inicio_z_causal",
+    "variable_y": "y_SPY_H5",
+    "preprocesamiento_causal": {
+      "variable_x_original": "x_GSPC_WIKI_NHNL_252_inicio",
+      "variable_x_efectiva": "x_GSPC_WIKI_NHNL_252_inicio_z_causal",
+      "variable_y": "y_SPY_H5",
+      "configuracion": {
+        "winsorizacion_habilitada": true,
+        "winsorizacion_causal": true,
+        "percentil_inferior": 0.01,
+        "percentil_superior": 0.99,
+        "normalizacion_habilitada": true,
+        "metodo_normalizacion": "Z_SCORE_EXPANSIVO",
+        "tipo_ventana": "EXPANSIVA",
+        "calentamiento_minimo_sesiones": 252,
+        "utilizar_informacion_futura": false,
+        "fuente_historico": "X_INICIO_DATASET",
+        "incluir_observacion_actual": false,
+        "historia_validacion": "SOLO_TRAIN_ANTERIOR",
+        "calendario_calentamiento": "NYSE",
+        "metodo_cuantiles": "linear",
+        "historico_normalizacion": "ORIGINAL_WINSORIZADO_CON_UMBRALES_ACTUALES",
+        "ddof": 0,
+        "politica_no_calculable": "NAN_Y_REGISTRO",
+        "politica_muestra_m06": "SOLO_TRANSFORMACIONES_DISPONIBLES",
+        "sufijo_winsorizada": "_wins_causal",
+        "sufijo_normalizada": "_z_causal"
+      },
+      "numero_observaciones_originales": 874,
+      "numero_observaciones_efectivas": 829,
+      "numero_observaciones_no_disponibles": 45,
+      "motivos": {
+        "OK": 829,
+        "CALENTAMIENTO": 45
+      },
+      "fecha_inicio_efectiva": "1994-01-31",
+      "fecha_fin_efectiva": "2012-12-24",
+      "ambito": "DESCUBRIMIENTO_DESCRIPTIVO",
+      "reutilizable_en_cpcv": false,
+      "y_modificada": false
+    }
+  },
+  "dataset": {
+    "fecha_inicio_original": "1993-02-01",
+    "fecha_fin_original": "2018-03-05",
+    "fecha_inicio_analisis": "1993-02-01",
+    "fecha_fin_analisis": "2018-03-05",
+    "numero_observaciones_originales": 1100,
+    "numero_observaciones_validas": 1100,
+    "numero_observaciones_excluidas": 0,
+    "porcentaje_observaciones_validas": 100.0,
+    "archivo_dataset": "SPY_GSPC_WIKI_NHNL_252_H5_19930201_20180305_20261214T062143737327Z_56c41ea7.csv",
+    "sha256_dataset": "42831f4b88be2d7adb01f11f0908d1106d1dbbfcf8bd32c5a68d692296a2d02d",
+    "numero_observaciones_no_conformes": 0
+  },
+  "diseno_temporal": {
+    "particion": {
+      "anio_corte_efectivo": 2012,
+      "fecha_corte": "2012-12-31",
+      "fecha_frontera": "2013-01-01",
+      "descubrimiento_inicio": "1993-02-01",
+      "descubrimiento_fin": "2012-12-24",
+      "oos_inicio": "2013-01-07",
+      "oos_fin": "2018-03-05",
+      "observaciones_descubrimiento": 874,
+      "observaciones_oos": 225,
+      "observaciones_fronterizas_excluidas": 1,
+      "observaciones_particionadas": 1099,
+      "porcentaje_descubrimiento": 79.52684258416743,
+      "porcentaje_oos": 20.473157415832574,
+      "anios_completos_oos": 4
+    },
+    "cpcv": {
+      "N": 8,
+      "k": 2,
+      "embargo_sesiones": 60,
+      "numero_particiones_generadas": 28,
+      "minimo_observaciones_train": 632,
+      "minimo_observaciones_test": 218
+    },
+    "validacion_interna": {
+      "numero_divisiones_por_particion": 2,
+      "numero_particiones_internas": 56,
+      "gap_sesiones": 60,
+      "distancia_minima_global_sesiones": 61
+    },
+    "trayectorias": {
+      "numero_trayectorias": 7,
+      "observaciones_por_trayectoria_esperadas": 874
+    },
+    "walk_forward": {
+      "tipo_ventana": "EXPANSIVA",
+      "frecuencia": "ANUAL",
+      "gap_sesiones": 60,
+      "numero_ventanas": 6,
+      "observaciones_oos_evaluadas_unicas": 225,
+      "cobertura_oos_porcentaje": 100.0
+    },
+    "semilla": 42,
+    "configuracion_completa": {
+      "semilla": 42,
+      "anio_corte_fijo": 2012,
+      "anios_completos_minimos_oos": 1,
+      "particiones_por_anios_naturales": true,
+      "excluir_intervalos_fronterizos": true,
+      "cpcv_habilitado": true,
+      "cpcv_seleccion_automatica": true,
+      "cpcv_bloques_candidatos": [
+        6,
+        7,
+        8
+      ],
+      "cpcv_bloques_prueba": 2,
+      "cpcv_minimo_observaciones_bloque": 30,
+      "cpcv_minimo_observaciones_train": 100,
+      "cpcv_minimo_observaciones_test": 60,
+      "cpcv_criterio_seleccion": "MAYOR_N_VIABLE",
+      "cpcv_validar_todas_combinaciones": true,
+      "cpcv_relajar_umbrales": false,
+      "cpcv_utilizar_oos": false,
+      "cpcv_seleccion_por_rendimiento": false,
+      "cpcv_detener_si_no_viable": true,
+      "purga_habilitada": true,
+      "purga_condicional": true,
+      "purga_por_solapamiento_efectivo": true,
+      "purga_por_frontera_compartida": false,
+      "purga_sesiones_adicionales": 0,
+      "embargo_habilitado": true,
+      "embargo_sesiones": 60,
+      "embargo_calendario": "NYSE",
+      "embargo_aplicacion": "POSTERIOR_BLOQUE_PRUEBA",
+      "embargo_reduccion_automatica": false,
+      "validacion_interna_habilitada": true,
+      "validacion_interna_metodo": "FORWARD_CHAINING",
+      "validacion_interna_tipo_ventana": "EXPANSIVA",
+      "validacion_interna_divisiones_candidatas": [
+        3,
+        2,
+        1
+      ],
+      "validacion_interna_criterio_seleccion": "MAYOR_NUMERO_COMUN_VIABLE",
+      "validacion_interna_minimo_observaciones_train": 50,
+      "validacion_interna_minimo_sesiones_train": 1000,
+      "validacion_interna_minimo_observaciones_validacion": 15,
+      "validacion_interna_minimo_sesiones_validacion": 300,
+      "validacion_interna_gap_sesiones": 60,
+      "validacion_interna_gap_calendario": "NYSE",
+      "validacion_interna_gap_aplicacion": "PREVIO_VALIDACION",
+      "validacion_interna_validar_todas_divisiones": true,
+      "validacion_interna_validar_todas_particiones_externas": true,
+      "validacion_interna_relajar_umbrales": false,
+      "validacion_interna_reducir_gap": false,
+      "validacion_interna_seleccion_por_rendimiento": false,
+      "validacion_interna_utilizar_test_externo": false,
+      "validacion_interna_utilizar_oos": false,
+      "validacion_interna_detener_si_no_viable": true,
+      "walk_forward_habilitado": true,
+      "walk_forward_tipo_ventana": "EXPANSIVA",
+      "walk_forward_frecuencia": "ANUAL",
+      "walk_forward_entrenamiento_inicial": "DESCUBRIMIENTO",
+      "walk_forward_periodo_evaluacion": "OOS",
+      "walk_forward_solo_etiquetas_conocidas": true,
+      "walk_forward_gap_sesiones": 60,
+      "walk_forward_gap_calendario": "NYSE",
+      "walk_forward_reducir_gap": false
+    }
+  },
+  "diagnostico_predictor": {
+    "dominio": {
+      "numero_observaciones": 874,
+      "numero_valores_distintos": 864,
+      "porcentaje_valores_distintos": 98.8558352402746,
+      "numero_positivos": 685,
+      "numero_negativos": 182,
+      "numero_ceros": 7,
+      "porcentaje_positivos": 78.37528604118994,
+      "porcentaje_negativos": 20.823798627002287,
+      "porcentaje_ceros": 0.8009153318077803,
+      "estrictamente_positivo": false,
+      "no_negativo": false,
+      "estrictamente_negativo": false,
+      "no_positivo": false,
+      "contiene_ambos_signos": true,
+      "variable_constante": false,
+      "amplitud": 0.670243968622823,
+      "tolerancia_numerica_relativa": 8.802094452982481e-17,
+      "amplitud_numericamente_reducida": false
+    },
+    "extremos": {
+      "percentil_01": -0.1520761656053815,
+      "percentil_05": -0.04470251047711154,
+      "percentil_95": 0.11043491180089127,
+      "percentil_99": 0.1547497321174359,
+      "rango_intercuartilico": 0.0519046494497063,
+      "multiplicador_tukey": 1.5,
+      "limite_inferior_tukey": -0.0747271183678332,
+      "limite_superior_tukey": 0.132891479430992,
+      "numero_extremos_inferiores": 28,
+      "numero_extremos_superiores": 21,
+      "numero_extremos_total": 49,
+      "porcentaje_extremos_inferiores": 3.203661327231121,
+      "porcentaje_extremos_superiores": 2.402745995423341,
+      "porcentaje_extremos_total": 5.606407322654462,
+      "iqr_nulo": false
+    },
+    "estadisticos_descriptivos": {
+      "count": 874.0,
+      "mean": 0.02761042864269357,
+      "std": 0.05520461381923517,
+      "min": -0.3964110929853181,
+      "25%": 0.0031298558067262413,
+      "50%": 0.025646169590531204,
+      "75%": 0.05503450525643254,
+      "max": 0.2738328756375049,
+      "asimetria": -1.4025322160279112,
+      "curtosis_exceso": 9.396357882257249
+    },
+    "ambito_muestra": "DESCUBRIMIENTO_ORIGINAL",
+    "variable_x_original": "x_GSPC_WIKI_NHNL_252_inicio"
+  },
+  "estadisticos_objetivo": {
+    "indicadores": {
+      "numero_observaciones": 874,
+      "media": 0.08064250859104304,
+      "mediana": 0.11025127735432161,
+      "varianza": 1.133904542188586,
+      "desviacion_tipica": 1.0648495396949684,
+      "minimo": -6.150826162517821,
+      "maximo": 2.906000293234609,
+      "rango": 9.05682645575243,
+      "primer_cuartil": -0.5555204357163088,
+      "tercer_cuartil": 0.8064943629626722,
+      "rango_intercuartilico": 1.362014798678981,
+      "asimetria": -0.6847625669220461,
+      "curtosis_excedente": 2.3519643421376455,
+      "numero_positivos": 471,
+      "numero_negativos": 397,
+      "numero_ceros": 6,
+      "porcentaje_positivos": 53.890160183066364,
+      "porcentaje_negativos": 45.4233409610984,
+      "porcentaje_ceros": 0.6864988558352403,
+      "numero_valores_nulos": 0,
+      "numero_valores_no_finitos": 0,
+      "multiplicador_tukey": 1.5,
+      "limite_inferior_tukey": -2.5985426337347803,
+      "limite_superior_tukey": 2.8495165609811437,
+      "numero_extremos_inferiores": 9,
+      "numero_extremos_superiores": 1,
+      "numero_extremos_total": 10,
+      "porcentaje_extremos_inferiores": 1.0297482837528604,
+      "porcentaje_extremos_superiores": 0.11441647597254005,
+      "porcentaje_extremos_total": 1.1441647597254005
+    },
+    "cuantiles": {
+      "q01": -2.6138118235270418,
+      "q05": -1.610289139597713,
+      "q10": -1.184568028722089,
+      "q25": -0.5555204357163088,
+      "q50": 0.11025127735432161,
+      "q75": 0.8064943629626722,
+      "q90": 1.3783976275387184,
+      "q95": 1.72613543312478,
+      "q99": 2.1693315935370845
+    },
+    "autocorrelaciones": {
+      "rezago_01": {
+        "separacion_nominal_sesiones": 5,
+        "numero_pares": 873,
+        "autocorrelacion": -0.12230917990020981,
+        "estado": "CALCULADA"
+      },
+      "rezago_02": {
+        "separacion_nominal_sesiones": 10,
+        "numero_pares": 872,
+        "autocorrelacion": 0.05487332111763398,
+        "estado": "CALCULADA"
+      },
+      "rezago_03": {
+        "separacion_nominal_sesiones": 15,
+        "numero_pares": 871,
+        "autocorrelacion": -0.044697598967232986,
+        "estado": "CALCULADA"
+      },
+      "rezago_04": {
+        "separacion_nominal_sesiones": 20,
+        "numero_pares": 870,
+        "autocorrelacion": -0.021312872029560267,
+        "estado": "CALCULADA"
+      },
+      "rezago_05": {
+        "separacion_nominal_sesiones": 25,
+        "numero_pares": 869,
+        "autocorrelacion": -0.01245568867666126,
+        "estado": "CALCULADA"
+      },
+      "rezago_06": {
+        "separacion_nominal_sesiones": 30,
+        "numero_pares": 868,
+        "autocorrelacion": 0.012396627378487584,
+        "estado": "CALCULADA"
+      },
+      "rezago_07": {
+        "separacion_nominal_sesiones": 35,
+        "numero_pares": 867,
+        "autocorrelacion": 0.010390727527793159,
+        "estado": "CALCULADA"
+      },
+      "rezago_08": {
+        "separacion_nominal_sesiones": 40,
+        "numero_pares": 866,
+        "autocorrelacion": -0.02333046053718989,
+        "estado": "CALCULADA"
+      },
+      "rezago_09": {
+        "separacion_nominal_sesiones": 45,
+        "numero_pares": 865,
+        "autocorrelacion": 0.02566629435726916,
+        "estado": "CALCULADA"
+      },
+      "rezago_10": {
+        "separacion_nominal_sesiones": 50,
+        "numero_pares": 864,
+        "autocorrelacion": 0.03336444718863956,
+        "estado": "CALCULADA"
+      }
+    },
+    "maximo_rezago_efectivo": 10,
+    "ambito_muestra": "DESCUBRIMIENTO_ORIGINAL",
+    "variable_x_original": "x_GSPC_WIKI_NHNL_252_inicio"
+  },
+  "asociacion": {
+    "correlacion_pearson": -0.0854419884931738,
+    "correlacion_spearman": -0.09314962371960554,
+    "variable_x_constante": false,
+    "variable_y_constante": false,
+    "ambito_muestra": "DESCUBRIMIENTO_ORIGINAL",
+    "variable_x_original": "x_GSPC_WIKI_NHNL_252_inicio"
+  },
+  "regresion_ols": {
+    "numero_observaciones": 829,
+    "intercepto": 0.06610901287743798,
+    "beta": -0.06397958729632473,
+    "beta_estandarizado": -0.07126090916989318,
+    "pearson_control": -0.0712609091698932,
+    "r2": 0.005078117175720043,
+    "r2_ajustado": 0.003875067740624183,
+    "mse_in_sample": 1.1151650073688901,
+    "rmse_in_sample": 1.056013734460348,
+    "mae_in_sample": 0.813014082871725,
+    "sse": 924.4717911088098,
+    "sst": 929.1903284753532,
+    "media_residuos": -9.321052172968745e-17,
+    "desviacion_tipica_residuos": 1.056651231490618
+  },
+  "inferencia_hac": {
+    "configuracion": {
+      "kernel": "bartlett",
+      "nivel_confianza": 0.95,
+      "nivel_significacion": 0.050000000000000044,
+      "contraste": "BILATERAL",
+      "rezagos_hac": 6,
+      "rezagos_sesiones_nominales": 30,
+      "correccion_muestral": true,
+      "usar_distribucion_t": true,
+      "grados_libertad_residuales": 827.0
+    },
+    "intercepto": {
+      "parametro": "const",
+      "coeficiente": 0.06610901287743798,
+      "error_estandar_ols": 0.03686129829762047,
+      "error_estandar_hac": 0.03562418908356868,
+      "ratio_error_hac_ols": 0.9664388051646122,
+      "estadistico_t_ols": 1.7934531861485072,
+      "estadistico_t_hac": 1.855733830806836,
+      "p_valor_ols": 0.0732657548583213,
+      "p_valor_hac": 0.06384708311044075,
+      "ic_ols_inferior": -0.006243694101176672,
+      "ic_ols_superior": 0.13846171985605263,
+      "ic_hac_inferior": -0.0038154508053996616,
+      "ic_hac_superior": 0.13603347656027562,
+      "significativo_ols": false,
+      "significativo_hac": false,
+      "cambio_significacion": false
+    },
+    "beta": {
+      "parametro": "x_GSPC_WIKI_NHNL_252_inicio_z_causal",
+      "coeficiente": -0.06397958729632473,
+      "error_estandar_ols": 0.031140946768623112,
+      "error_estandar_hac": 0.02895595999912455,
+      "ratio_error_hac_ols": 0.9298355703269721,
+      "estadistico_t_ols": -2.0545164465195085,
+      "estadistico_t_hac": -2.20954813096368,
+      "p_valor_ols": 0.04023947674620868,
+      "p_valor_hac": 0.0274098444923862,
+      "ic_ols_inferior": -0.12510417868740636,
+      "ic_ols_superior": -0.002854995905243088,
+      "ic_hac_inferior": -0.12081540659345426,
+      "ic_hac_superior": -0.007143767999195208,
+      "significativo_ols": true,
+      "significativo_hac": true,
+      "cambio_significacion": false
+    }
+  },
+  "inferencia_ic_spearman": {
+    "metodo": "IC_SPEARMAN_HAC",
+    "finalidad": "INFERENCIAL_PRINCIPAL",
+    "configuracion": {
+      "estadistico_principal": "IC_SPEARMAN",
+      "metodo_inferencia": "HAC_PRODUCTOS_RANGOS_ESTANDARIZADOS",
+      "metodo_rangos": "average",
+      "ddof": 0,
+      "kernel": "bartlett",
+      "contraste": "BILATERAL",
+      "minimo_rezagos_hac": 4,
+      "rezagos_manual": null,
+      "rezagos_hac": 6,
+      "unidad_rezagos": "INTERVALOS_NO_SOLAPADOS",
+      "rezagos_sesiones_nominales": 30,
+      "seleccion_rezagos": "AUTOMATICA",
+      "regla_rezagos_automaticos": "max(minimo_rezagos_hac, floor(4 * (n / 100) ** (2 / 9)))",
+      "correccion_muestral": true,
+      "usar_distribucion_t": true,
+      "nivel_significacion": 0.05,
+      "umbral_absoluto_t": 2.0,
+      "hipotesis_signo": "INDETERMINADO"
+    },
+    "indicadores": {
+      "ic_spearman": -0.0928614069674307,
+      "error_estandar_hac": 0.031317765000611154,
+      "estadistico_t_hac": -2.9651351865504636,
+      "p_valor_hac": 0.0031123607572535986,
+      "grados_libertad": 828,
+      "contraste_evaluable": true,
+      "cumple_criterio_p": true,
+      "cumple_criterio_t": true,
+      "significativo_ic": true,
+      "decision": "SIGNIFICATIVO",
+      "motivo_no_evaluable": null
+    },
+    "hipotesis": {
+      "hipotesis_signo": "INDETERMINADO",
+      "signo_ic": "NEGATIVO",
+      "hipotesis_direccional_evaluable": false,
+      "signo_coherente_hipotesis": null
+    }
+  },
+  "contrastes_hipotesis": {
+    "contraste_principal": "bilateral",
+    "hipotesis_signo": "INDETERMINADO",
+    "nivel_significacion": 0.050000000000000044,
+    "indicadores": {
+      "coeficiente": -0.06397958729632473,
+      "error_estandar_hac": 0.02895595999912455,
+      "estadistico_hac": -2.20954813096368,
+      "p_valor_bilateral": 0.0274098444923862,
+      "p_valor_unilateral_positivo": 0.9862950777538069,
+      "p_valor_unilateral_negativo": 0.0137049222461931,
+      "ic_inferior": -0.12081540659345426,
+      "ic_superior": -0.007143767999195208,
+      "signo_observado": "NEGATIVO",
+      "signo_esperado": "INDETERMINADO",
+      "coherencia_direccional": "NO_APLICABLE",
+      "direccion_intervalo_confianza": "NEGATIVA",
+      "rechazar_h0_principal": true,
+      "decision_principal": "RECHAZAR_H0"
+    }
+  },
+  "terciles": {
+    "indicadores": {
+      "numero_observaciones": 828,
+      "valores_x_distintos": 828,
+      "numero_observaciones_disponibles": 829,
+      "numero_observaciones_sin_clasificar": 1,
+      "numero_umbrales_coincidentes": 1,
+      "umbrales_coincidentes": true,
+      "media_global_y": 0.0014963223168704123,
+      "observaciones_por_tercil": {
+        "T1": 244,
+        "T2": 315,
+        "T3": 269
+      },
+      "proporciones_por_tercil": {
+        "T1": 0.2946859903381642,
+        "T2": 0.3804347826086957,
+        "T3": 0.3248792270531401
+      },
+      "numero_terciles_no_vacios": 3,
+      "terciles_no_vacios": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "terciles_vacios": [],
+      "terciles_insuficientes": [],
+      "tres_terciles_disponibles": true,
+      "delta_media_t3_t1": -0.004267069628770905,
+      "delta_media_calculable": true,
+      "clasificacion_monotonia": "FORMA_U",
+      "monotonia_evaluable": true
+    },
+    "estadisticos": {
+      "T1": {
+        "observaciones": 244,
+        "proporcion_muestra": 0.2946859903381642,
+        "grupo_no_vacio": true,
+        "tamano_muestral_suficiente": true,
+        "x_minimo": -3.576741157753471,
+        "x_maximo": -0.47609278360417645,
+        "x_media": -1.3637720505966497,
+        "x_mediana": -1.0952467604606677,
+        "y_media": 0.005095062968428991,
+        "y_mediana": 0.007153215958087045,
+        "y_desviacion_estandar": 0.03988430004362086,
+        "y_minimo": -0.15038947078787224,
+        "y_maximo": 0.15676003194245314,
+        "y_q05": -0.06463379285292113,
+        "y_q25": -0.013923965364539964,
+        "y_q75": 0.02616229174216006,
+        "y_q95": 0.06689062062049096,
+        "y_rango_intercuartilico": 0.040086257106700024,
+        "y_proporcion_positivos": 0.5901639344262295,
+        "y_proporcion_negativos": 0.4057377049180328,
+        "y_proporcion_ceros": 0.004098360655737705
+      },
+      "T2": {
+        "observaciones": 315,
+        "proporcion_muestra": 0.3804347826086957,
+        "grupo_no_vacio": true,
+        "tamano_muestral_suficiente": true,
+        "x_minimo": -1.6468268916156379,
+        "x_maximo": 0.6223528644734359,
+        "x_media": -0.20540976042220602,
+        "x_mediana": -0.2377433388192761,
+        "y_media": -0.0007205418866539599,
+        "y_mediana": 0.0013330392722998852,
+        "y_desviacion_estandar": 0.023142996030203738,
+        "y_minimo": -0.08823557197431164,
+        "y_maximo": 0.05871406681354996,
+        "y_q05": -0.0417608336836908,
+        "y_q25": -0.013194128520138793,
+        "y_q75": 0.014453494622974294,
+        "y_q95": 0.035381961103331104,
+        "y_rango_intercuartilico": 0.027647623143113087,
+        "y_proporcion_positivos": 0.5142857142857142,
+        "y_proporcion_negativos": 0.4793650793650794,
+        "y_proporcion_ceros": 0.006349206349206349
+      },
+      "T3": {
+        "observaciones": 269,
+        "proporcion_muestra": 0.3248792270531401,
+        "grupo_no_vacio": true,
+        "tamano_muestral_suficiente": true,
+        "x_minimo": -0.7997499377393588,
+        "x_maximo": 2.923854233378959,
+        "x_media": 1.1524601071741585,
+        "x_mediana": 1.0150076388413893,
+        "y_media": 0.0008279933396580853,
+        "y_mediana": 0.001119422635432965,
+        "y_desviacion_estandar": 0.016813877897914147,
+        "y_minimo": -0.053867928565014545,
+        "y_maximo": 0.049840365772999995,
+        "y_q05": -0.027517394495648027,
+        "y_q25": -0.00966580949691731,
+        "y_q75": 0.011136578913503392,
+        "y_q95": 0.02817854200180392,
+        "y_rango_intercuartilico": 0.020802388410420702,
+        "y_proporcion_positivos": 0.5241635687732342,
+        "y_proporcion_negativos": 0.4721189591078067,
+        "y_proporcion_ceros": 0.0037174721189591076
+      }
+    },
+    "diferencias": {
+      "T2_T1": {
+        "diferencia_calculable": true,
+        "diferencia_media_y": -0.005815604855082951,
+        "diferencia_mediana_y": -0.0058201766857871595,
+        "diferencia_proporcion_positivos": -0.07587822014051526
+      },
+      "T3_T2": {
+        "diferencia_calculable": true,
+        "diferencia_media_y": 0.0015485352263120452,
+        "diferencia_mediana_y": -0.00021361663686692012,
+        "diferencia_proporcion_positivos": 0.009877854487519988
+      },
+      "T3_T1": {
+        "diferencia_calculable": true,
+        "diferencia_media_y": -0.004267069628770905,
+        "diferencia_mediana_y": -0.00603379332265408,
+        "diferencia_proporcion_positivos": -0.06600036565299527
+      }
+    }
+  },
+  "monotonia": {
+    "indicadores": {
+      "indicador_principal": "media",
+      "clasificacion_principal": "FORMA_U",
+      "direccion_principal": "MIXTA",
+      "indice_monotonia_principal": -0.5794389543935169,
+      "indice_monotonia_absoluto_principal": 0.5794389543935169,
+      "coherencia_hipotesis_principal": "NO_APLICABLE",
+      "numero_indicadores": 3,
+      "numero_indicadores_evaluables": 3,
+      "numero_indicadores_monotonos_direccionales": 1,
+      "numero_indicadores_constantes": 0,
+      "numero_indicadores_no_monotonos": 2,
+      "numero_indicadores_no_evaluables": 0,
+      "consenso_direccional_completo": false
+    },
+    "perfiles": {
+      "media": {
+        "valor_t1": 0.005095062968428991,
+        "valor_t2": -0.0007205418866539599,
+        "valor_t3": 0.0008279933396580853,
+        "evaluacion_disponible": true,
+        "clasificacion": "FORMA_U",
+        "direccion": "MIXTA",
+        "monotonia_estricta": false,
+        "monotonia_no_estricta": false,
+        "direccion_monotona_no_nula": false,
+        "diferencia_t2_t1": -0.005815604855082951,
+        "diferencia_t3_t2": 0.0015485352263120452,
+        "diferencia_t3_t1": -0.004267069628770905,
+        "variacion_total": 0.007364140081394997,
+        "indice_monotonia": -0.5794389543935169,
+        "indice_monotonia_absoluto": 0.5794389543935169,
+        "tolerancia_efectiva": 1.5095062968428992e-12,
+        "coherencia_hipotesis": "NO_APLICABLE"
+      },
+      "mediana": {
+        "valor_t1": 0.007153215958087045,
+        "valor_t2": 0.0013330392722998852,
+        "valor_t3": 0.001119422635432965,
+        "evaluacion_disponible": true,
+        "clasificacion": "DECRECIENTE_ESTRICTA",
+        "direccion": "NEGATIVA",
+        "monotonia_estricta": true,
+        "monotonia_no_estricta": true,
+        "direccion_monotona_no_nula": true,
+        "diferencia_t2_t1": -0.0058201766857871595,
+        "diferencia_t3_t2": -0.00021361663686692012,
+        "diferencia_t3_t1": -0.00603379332265408,
+        "variacion_total": 0.00603379332265408,
+        "indice_monotonia": -1.0,
+        "indice_monotonia_absoluto": 1.0,
+        "tolerancia_efectiva": 1.7153215958087044e-12,
+        "coherencia_hipotesis": "NO_APLICABLE"
+      },
+      "proporcion_positivos": {
+        "valor_t1": 0.5901639344262295,
+        "valor_t2": 0.5142857142857142,
+        "valor_t3": 0.5241635687732342,
+        "evaluacion_disponible": true,
+        "clasificacion": "FORMA_U",
+        "direccion": "MIXTA",
+        "monotonia_estricta": false,
+        "monotonia_no_estricta": false,
+        "direccion_monotona_no_nula": false,
+        "diferencia_t2_t1": -0.07587822014051526,
+        "diferencia_t3_t2": 0.009877854487519988,
+        "diferencia_t3_t1": -0.06600036565299527,
+        "variacion_total": 0.08575607462803525,
+        "indice_monotonia": -0.769629043065114,
+        "indice_monotonia_absoluto": 0.769629043065114,
+        "tolerancia_efectiva": 6.001639344262295e-11,
+        "coherencia_hipotesis": "NO_APLICABLE"
+      }
+    }
+  },
+  "subperiodos": {
+    "viable": true,
+    "numero_subperiodos": 5,
+    "indicadores": {
+      "numero_subperiodos": 5,
+      "subperiodos_estimables": 5,
+      "subperiodos_no_estimables": 0,
+      "subperiodos_con_inferencia_hac": 5,
+      "proporcion_estimables": 1.0,
+      "proporcion_inferencia_hac_disponible": 1.0,
+      "coeficiente_global": -0.06397958729632473,
+      "signo_coeficiente_global": "NEGATIVO",
+      "transiciones_signo_evaluables": 4,
+      "cambios_signo": 0,
+      "proporcion_cambios_signo": 0.0,
+      "coeficientes_positivos": 0,
+      "proporcion_coeficientes_positivos": 0.0,
+      "coeficientes_negativos": 5,
+      "proporcion_coeficientes_negativos": 1.0,
+      "coeficientes_nulos": 0,
+      "proporcion_coeficientes_nulos": 0.0,
+      "proporcion_coincidencia_signo_global": 1.0,
+      "subperiodos_significativos": 0,
+      "proporcion_significativos": 0.0,
+      "intervalos_positivas": 0,
+      "proporcion_intervalos_positivas": 0.0,
+      "intervalos_negativas": 0,
+      "proporcion_intervalos_negativas": 0.0,
+      "intervalos_indeterminadas": 5,
+      "proporcion_intervalos_indeterminadas": 1.0,
+      "coeficiente_observaciones": 5,
+      "coeficiente_media": -0.09818182006883741,
+      "coeficiente_mediana": -0.07413338207070902,
+      "coeficiente_desviacion_tipica": 0.06208781623185585,
+      "coeficiente_minimo": -0.20541783991360257,
+      "coeficiente_maximo": -0.05285869504632874,
+      "coeficiente_amplitud": 0.15255914486727384,
+      "coeficiente_rango_intercuartilico": 0.033783196070444124,
+      "beta_estandarizada_observaciones": 5,
+      "beta_estandarizada_media": -0.09713776652611375,
+      "beta_estandarizada_mediana": -0.09072510682748323,
+      "beta_estandarizada_desviacion_tipica": 0.04118089442881627,
+      "beta_estandarizada_minimo": -0.16561607957435495,
+      "beta_estandarizada_maximo": -0.05697028307564604,
+      "beta_estandarizada_amplitud": 0.10864579649870891,
+      "beta_estandarizada_rango_intercuartilico": 0.019993551574266147,
+      "r2_observaciones": 5,
+      "r2_media": 0.01079243853844769,
+      "r2_mediana": 0.008231045008858406,
+      "r2_desviacion_tipica": 0.0095854912531745,
+      "r2_minimo": 0.0032456131537192956,
+      "r2_maximo": 0.027428685813579157,
+      "r2_amplitud": 0.02418307265985986,
+      "r2_rango_intercuartilico": 0.0034464357004369006
+    },
+    "configuracion_completa": {
+      "estadistico_principal": "IC_SPEARMAN",
+      "estadistico_complementario": "OLS_HAC",
+      "criterio_estabilidad": "MAYORIA_ESTRICTA",
+      "inferencia_ic_local": false,
+      "candidatos_subperiodos": [
+        5,
+        4
+      ],
+      "numero_subperiodos_seleccionado": 5,
+      "criterio_seleccion": "MAYOR_NUMERO_VIABLE",
+      "criterio_particion": "NUMERO_OBSERVACIONES",
+      "metodo_particion": "BLOQUES_CRONOLOGICOS_EQUILIBRADOS",
+      "minimo_observaciones_absoluto": 30,
+      "minimo_sesiones_nominales": 600,
+      "minimo_observaciones_efectivo": 120,
+      "relajacion_umbrales": false,
+      "seleccion_por_rendimiento": false,
+      "hipotesis_signo": "INDETERMINADO",
+      "configuracion_hac": {
+        "kernel": "bartlett",
+        "rezagos_hac": 6,
+        "nivel_confianza": 0.95,
+        "nivel_significacion": 0.050000000000000044,
+        "correccion_muestral": true,
+        "usar_distribucion_t": true,
+        "contraste": "BILATERAL"
+      },
+      "regla_rezagos_efectivos": "min(rezagos_hac_globales, n_subperiodo - 2)",
+      "regla_significacion": "p_valor <= alpha",
+      "ajuste_comparaciones_multiples": false,
+      "rtol": 1e-10,
+      "atol": 1e-12
+    }
+  },
+  "estabilidad_temporal": {
+    "indicadores_complementarios": {
+      "signo_predominante": "NEGATIVO",
+      "consistencia_direccional": 1.0,
+      "proporcion_signo_predominante": 1.0,
+      "transiciones_totales": 4,
+      "transiciones_no_evaluables": 0,
+      "inversiones_direccionales_estrictas": 0,
+      "proporcion_inversiones_estrictas": 0.0,
+      "transiciones_positivo_negativo": 0,
+      "transiciones_negativo_positivo": 0,
+      "transiciones_nulas": 0,
+      "transiciones_sin_cambio": 4,
+      "secuencia_positiva_maxima": 0,
+      "secuencia_negativa_maxima": 5,
+      "secuencia_nula_maxima": 0,
+      "secuencia_direccional_maxima": 5,
+      "hipotesis_signo": "INDETERMINADO",
+      "estado_coherencia_hipotesis": "NO_APLICABLE",
+      "subperiodos_coherencia_evaluable": 0,
+      "subperiodos_coherentes": 0,
+      "subperiodos_contrarios": 0,
+      "subperiodos_efecto_nulo": 0,
+      "subperiodos_coherencia_no_aplicable": 5,
+      "proporcion_subperiodos_coherentes": null,
+      "ic_transiciones_totales": 4,
+      "ic_transiciones_no_evaluables": 0,
+      "ic_inversiones_direccionales_estrictas": 0,
+      "ic_proporcion_inversiones_estrictas": 0.0,
+      "ic_transiciones_positivo_negativo": 0,
+      "ic_transiciones_negativo_positivo": 0,
+      "ic_transiciones_nulas": 0,
+      "ic_transiciones_sin_cambio": 4,
+      "ic_secuencia_positiva_maxima": 0,
+      "ic_secuencia_negativa_maxima": 5,
+      "ic_secuencia_nula_maxima": 0,
+      "ic_secuencia_direccional_maxima": 5
+    },
+    "referencia_indicadores_recuperados": "subperiodos.indicadores",
+    "hipotesis_signo": "INDETERMINADO",
+    "configuracion_completa": {
+      "criterio_transiciones": "SUBPERIODOS_CONSECUTIVOS",
+      "criterio_inversion": "POSITIVO_NEGATIVO_O_NEGATIVO_POSITIVO",
+      "nulos_en_denominador_consistencia": true,
+      "interrumpir_secuencia_no_estimable": true,
+      "unidad_persistencia": "SUBPERIODOS",
+      "umbrales_clasificacion_estabilidad": null,
+      "indice_sintetico_estabilidad": null,
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "estadistico_principal": "IC_SPEARMAN",
+      "estadistico_complementario": "OLS_HAC",
+      "criterio_estabilidad_signo": "MAYORIA_ESTRICTA",
+      "ic_denominador_todos_subperiodos": true
+    }
+  },
+  "sombras_circulares": {
+    "configuracion": {
+      "numero_sombras_solicitado": 200,
+      "numero_sombras_efectivo": 200,
+      "numero_desplazamientos_admisibles": 728,
+      "numero_desplazamientos_distintos": 200,
+      "numero_desplazamientos_duplicados": 0,
+      "cobertura_universo_admisible": 0.27472527472527475,
+      "proporcion_solicitud_cubierta": 1.0,
+      "semilla": 42,
+      "separacion_minima_observaciones": 51,
+      "separacion_minima_nominal_sesiones": 255,
+      "muestreo_con_reemplazo": false,
+      "percentil_referencia": 95.0,
+      "estadistico_contraste": "ABS_IC_SPEARMAN",
+      "criterio_principal": "PERCENTIL_REFERENCIA",
+      "criterio_complementario": "P_VALOR_EMPIRICO",
+      "naturaleza_contraste": "REFERENCIA_EMPIRICA_NO_EXACTA"
+    },
+    "indicadores": {
+      "contraste_evaluable": true,
+      "numero_observaciones": 829,
+      "numero_sombras_solicitado": 200,
+      "numero_sombras_identicas_predictor": 0,
+      "ic_spearman_real": -0.0928614069674307,
+      "coeficiente_real": -0.06397958729632473,
+      "estadistico_t_hac_real": -2.20954813096368,
+      "p_valor_hac_real": 0.0274098444923862,
+      "numero_sombras": 200,
+      "numero_sombras_validas": 200,
+      "numero_sombras_no_validas": 0,
+      "proporcion_sombras_validas": 1.0,
+      "media_distribucion_nula": 0.02268781180671774,
+      "mediana_distribucion_nula": 0.018257354074469306,
+      "desviacion_tipica_distribucion_nula": 0.018300011102168664,
+      "minimo_distribucion_nula": 7.107677950890363e-05,
+      "maximo_distribucion_nula": 0.0860394052235273,
+      "percentil_referencia": 95.0,
+      "valor_percentil_nulo": 0.058319510186311464,
+      "metodo_percentil": "linear",
+      "nivel_significacion": 0.05,
+      "estadistico_contraste_real": 0.0928614069674307,
+      "sombras_superiores": 0,
+      "sombras_iguales": 0,
+      "sombras_inferiores": 200,
+      "sombras_iguales_o_superiores": 0,
+      "p_valor_empirico": 0.004975124378109453,
+      "resolucion_p_valor": 0.004975124378109453,
+      "resolucion_suficiente": true,
+      "supera_percentil_referencia": true,
+      "significativo_empirico": true,
+      "criterios_coincidentes": true,
+      "diferencia_real_percentil": 0.034541896781119234,
+      "decision_principal": "RECHAZAR_REFERENCIA_NULA_EMPIRICA"
+    }
+  },
+  "evaluacion_caracteristica": {
+    "clasificacion": "SIGNIFICATIVO",
+    "clasificacion_evaluable": true,
+    "clasificacion_provisional": true,
+    "numero_contrastes_principales": 2,
+    "numero_contrastes_evaluables": 2,
+    "numero_contrastes_significativos": 2,
+    "significativo_hac": true,
+    "significativo_empirico": true,
+    "p_valor_hac": 0.0031123607572535986,
+    "p_valor_empirico": 0.004975124378109453,
+    "percentil_referencia": 95.0,
+    "valor_percentil_nulo": 0.058319510186311464,
+    "interpretacion": "El IC de Spearman global cumple los criterios de significación estadística mediante HAC y su valor absoluto supera el percentil de referencia de las sombras circulares. Ambos criterios principales se cumplen dentro del periodo de descubrimiento.",
+    "limitaciones": [
+      "La clasificación se refiere exclusivamente a la evidencia estadística univariante obtenida dentro del periodo de descubrimiento.",
+      "La significación estadística no acredita por sí misma capacidad predictiva fuera de muestra.",
+      "La ausencia de significación no demuestra la inexistencia de una relación predictiva.",
+      "Los dos contrastes principales no se consideran pruebas estadísticamente independientes.",
+      "La clasificación constituye una regla operativa de evaluación conjunta y no un nuevo contraste estadístico con nivel de significación calibrado.",
+      "El contraste frente a sombras circulares constituye una referencia empírica no exacta.",
+      "El percentil de referencia constituye el criterio principal del contraste de sombras. El p-valor empírico tiene carácter complementario.",
+      "No se aplica una corrección conjunta por pruebas múltiples entre características.",
+      "La regresión OLS-HAC y los análisis descriptivos, de monotonía y estabilidad temporal constituyen evidencias complementarias que no modifican la regla de clasificación.",
+      "La coherencia con la hipótesis direccional se evalúa separadamente de la significación estadística bilateral.",
+      "La clasificación no determina la exclusión automática de la característica ni la conformidad técnica del experimento.",
+      "La hipótesis direccional no es evaluable. No puede establecerse la coherencia entre el signo observado y el signo esperado."
+    ],
+    "correccion_pruebas_multiples": false,
+    "seleccion_predictiva": false,
+    "exclusion_automatica_caracteristica": false,
+    "conformidad_independiente_clasificacion": true,
+    "conforme": true,
+    "significativo_ic": true,
+    "supera_percentil_referencia": true,
+    "criterio_empirico": "PERCENTIL_REFERENCIA",
+    "contraste_principal_hac": "IC_SPEARMAN_HAC",
+    "p_valor_empirico_complementario": true
+  },
+  "conformidad": {
+    "controles_previos": {
+      "preprocesamiento_causal": true,
+      "conformidad_dataset": true,
+      "m05": true,
+      "diagnostico_preprocesamiento": true,
+      "analisis_estadistico_objetivo": true,
+      "regresion_ols_descriptiva": true,
+      "inferencia_newey_west": true,
+      "inferencia_ic_spearman": true,
+      "contrastes_hipotesis": true,
+      "analisis_terciles": true,
+      "evaluacion_monotonia": true,
+      "analisis_subperiodos": true,
+      "estabilidad_temporal_efecto": true,
+      "configuracion_sombras_circulares": true,
+      "contraste_sombras_circulares": true,
+      "evaluacion_caracteristica": true,
+      "descriptivo_conforme": true,
+      "descriptivo_periodo_correcto": true,
+      "descriptivo_sin_utilizacion_oos": true,
+      "descriptivo_sin_evaluacion_oos": true,
+      "diagnostico_conforme": true,
+      "diagnostico_periodo_correcto": true,
+      "diagnostico_sin_utilizacion_oos": true,
+      "diagnostico_sin_evaluacion_oos": true,
+      "objetivo_conforme": true,
+      "objetivo_periodo_correcto": true,
+      "objetivo_sin_utilizacion_oos": true,
+      "objetivo_sin_evaluacion_oos": true,
+      "ols_conforme": true,
+      "ols_periodo_correcto": true,
+      "ols_sin_utilizacion_oos": true,
+      "ols_sin_evaluacion_oos": true,
+      "hac_conforme": true,
+      "hac_periodo_correcto": true,
+      "hac_sin_utilizacion_oos": true,
+      "hac_sin_evaluacion_oos": true,
+      "inferencia_ic_spearman_conforme": true,
+      "inferencia_ic_spearman_periodo_correcto": true,
+      "inferencia_ic_spearman_sin_utilizacion_oos": true,
+      "inferencia_ic_spearman_sin_evaluacion_oos": true,
+      "hipotesis_conforme": true,
+      "hipotesis_periodo_correcto": true,
+      "hipotesis_sin_utilizacion_oos": true,
+      "hipotesis_sin_evaluacion_oos": true,
+      "terciles_conforme": true,
+      "terciles_periodo_correcto": true,
+      "terciles_sin_utilizacion_oos": true,
+      "terciles_sin_evaluacion_oos": true,
+      "monotonia_conforme": true,
+      "monotonia_periodo_correcto": true,
+      "monotonia_sin_utilizacion_oos": true,
+      "monotonia_sin_evaluacion_oos": true,
+      "subperiodos_conforme": true,
+      "subperiodos_periodo_correcto": true,
+      "subperiodos_sin_utilizacion_oos": true,
+      "subperiodos_sin_evaluacion_oos": true,
+      "estabilidad_temporal_conforme": true,
+      "estabilidad_temporal_periodo_correcto": true,
+      "estabilidad_temporal_sin_utilizacion_oos": true,
+      "estabilidad_temporal_sin_evaluacion_oos": true,
+      "contraste_sombras_conforme": true,
+      "contraste_sombras_periodo_correcto": true,
+      "contraste_sombras_sin_utilizacion_oos": true,
+      "contraste_sombras_sin_evaluacion_oos": true,
+      "evaluacion_conforme": true,
+      "evaluacion_periodo_correcto": true,
+      "evaluacion_sin_utilizacion_oos": true,
+      "evaluacion_sin_evaluacion_oos": true
+    },
+    "numero_controles_previos": 68,
+    "numero_controles_previos_conformes": 68,
+    "numero_controles_previos_no_conformes": 0,
+    "controles_previos_no_conformes": [],
+    "conformidad_previa_intercambio": true,
+    "intercambio_autorizado": true,
+    "admisible_fase2": null,
+    "limitaciones_documentadas": [],
+    "conformidad_independiente_clasificacion": true,
+    "utilizacion_analitica_oos": false,
+    "evaluacion_fuera_muestra": false,
+    "exclusion_automatica_caracteristica": false,
+    "requiere_cierre_definitivo_m06": true,
+    "estado_cierre_m06": "PENDIENTE_INFORME_FINAL",
+    "autorizacion_definitiva_m07": "PENDIENTE_CIERRE_M06"
+  },
+  "trazabilidad": {
+    "identificador_experimento": "SPY_GSPC_WIKI_NHNL_252_H5_19930201_20180305_20261214T062143737327Z_56c41ea7",
+    "ejecucion_id": "18649eb199d142b2904db0cb7ca2089c",
+    "sha256_dataset": "42831f4b88be2d7adb01f11f0908d1106d1dbbfcf8bd32c5a68d692296a2d02d",
+    "archivo_registro": "registro_experimento.json",
+    "archivo_catalogo": "catalogo_artefactos.json",
+    "numero_registros_previos": 72,
+    "numero_artefactos_previos": 137,
+    "referencias_artefactos": [
+      {
+        "resultado_id": "inventario_columnas_importacion",
+        "modulo": "importacion",
+        "funcion_origen": "importar_dataset",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/inventario_columnas_importacion.csv",
+          "tablas/inventario_columnas_importacion.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/inventario_columnas_importacion.csv": "2b7c928d3a6a036c0dce9b9822dd8e5292b2dee2ca6d90b93538a410699b43ad",
+          "tablas/inventario_columnas_importacion.pdf": "642bdbf4350669564c903c267f5cdcbe4d17aef8303b646b0d3df3d47f369e4a"
+        }
+      },
+      {
+        "resultado_id": "muestra_inicial_importacion",
+        "modulo": "importacion",
+        "funcion_origen": "importar_dataset",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/muestra_inicial_importacion.csv",
+          "tablas/muestra_inicial_importacion.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/muestra_inicial_importacion.csv": "0fc5c019dffe2d56764ba3be849e59ee12b6776d9b937bcf7c0737255070ea12",
+          "tablas/muestra_inicial_importacion.pdf": "1202f1eac601e4fde1ca268aef9e4c50dea173e6c1af3694f979f585b53c2ecb"
+        }
+      },
+      {
+        "resultado_id": "auditoria_estructural_columnas",
+        "modulo": "auditorias",
+        "funcion_origen": "auditar_estructura_dataset",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/auditoria_estructural_columnas.csv",
+          "auditorias/auditoria_estructural_columnas.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/auditoria_estructural_columnas.csv": "01e41f180ef51e9be76af0bf0a1956ee2b6ad2c5e7eab71b71482b8608cea953",
+          "auditorias/auditoria_estructural_columnas.pdf": "a7e55b724a3e9782831347da57f24594f5a11aeb9601feb6c72eac9798e200d2"
+        }
+      },
+      {
+        "resultado_id": "auditoria_temporal_resumen",
+        "modulo": "auditorias",
+        "funcion_origen": "auditar_continuidad_temporal",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/auditoria_temporal_resumen.csv",
+          "auditorias/auditoria_temporal_resumen.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/auditoria_temporal_resumen.csv": "5ef5f06b56b9a4e7fdddd91e6b12b247feb2b015708a1eaa0ed3f90787c6491f",
+          "auditorias/auditoria_temporal_resumen.pdf": "227992ec79019e1670dae0ba8a687c0d88c3d51e2b57095b56a6026ffeda3fa0"
+        }
+      },
+      {
+        "resultado_id": "auditoria_temporal_incidencias",
+        "modulo": "auditorias",
+        "funcion_origen": "auditar_continuidad_temporal",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/auditoria_temporal_incidencias.csv",
+          "auditorias/auditoria_temporal_incidencias.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/auditoria_temporal_incidencias.csv": "849152cf435ce30e2f077435c44e6f4b820262b6af98ee3fa10ce724d9751489",
+          "auditorias/auditoria_temporal_incidencias.pdf": "617516fba501059c3ea6081debd15dbd77b801abb8a0be7a59e249b71b04fb76"
+        }
+      },
+      {
+        "resultado_id": "auditoria_integridad_resumen",
+        "modulo": "auditorias",
+        "funcion_origen": "auditar_integridad_dataset",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/auditoria_integridad_resumen.csv",
+          "auditorias/auditoria_integridad_resumen.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/auditoria_integridad_resumen.csv": "add502dd99588d909a0b39e05e9e1ff33898cde2dcddec245c7390d5da54ed42",
+          "auditorias/auditoria_integridad_resumen.pdf": "4bfb55122a09e3713e7f3ca11691ac699270a5a535761328e94ee7c8395056ff"
+        }
+      },
+      {
+        "resultado_id": "auditoria_integridad_columnas",
+        "modulo": "auditorias",
+        "funcion_origen": "auditar_integridad_dataset",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/auditoria_integridad_columnas.csv",
+          "auditorias/auditoria_integridad_columnas.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/auditoria_integridad_columnas.csv": "d786b80f715eeab333ea8b2c4981f334b764dc14ed26d4c11a2b73dfd18a9f19",
+          "auditorias/auditoria_integridad_columnas.pdf": "03a7026b93056da9074b13f5cf9b731ae3074341ba843535b1cf75d764659ec5"
+        }
+      },
+      {
+        "resultado_id": "auditoria_integridad_incidencias",
+        "modulo": "auditorias",
+        "funcion_origen": "auditar_integridad_dataset",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/auditoria_integridad_incidencias.csv",
+          "auditorias/auditoria_integridad_incidencias.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/auditoria_integridad_incidencias.csv": "e7c94d969364ee1327f84433a5613525af103fd9c48c86dd40c6d2238332e5d7",
+          "auditorias/auditoria_integridad_incidencias.pdf": "3e3d6d2ebe46283c3fbe947025f1e3d75250901dfeb98f73b88232234034f030"
+        }
+      },
+      {
+        "resultado_id": "inventario_variables",
+        "modulo": "configuracion",
+        "funcion_origen": "identificar_variables_modelo",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/inventario_variables.csv",
+          "tablas/inventario_variables.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/inventario_variables.csv": "80c3ea0b721bffea2310f7a0e85759f9c2bf5f898f885ac536b3debdbcff4fdc",
+          "tablas/inventario_variables.pdf": "327ac90c65585a1662e2521b834e394b5e95b0220e109059719e1fc700654211"
+        }
+      },
+      {
+        "resultado_id": "dataset_analisis",
+        "modulo": "configuracion",
+        "funcion_origen": "construir_dataset_analisis",
+        "tipo_resultado": "dataset",
+        "archivos": [
+          "datasets/dataset_analisis.csv",
+          "datasets/dataset_analisis.pdf"
+        ],
+        "sha256_archivos": {
+          "datasets/dataset_analisis.csv": "8f6c50189050135cf5ce366acbfbed4f5e6e9c04ea2f8bd92ca8f815121839c5",
+          "datasets/dataset_analisis.pdf": "fad1dad8a0f14c580c4e0490c3d494e070b5b21cd5e3b0a9c8cce2c5762f452f"
+        }
+      },
+      {
+        "resultado_id": "observaciones_excluidas",
+        "modulo": "configuracion",
+        "funcion_origen": "construir_dataset_analisis",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/observaciones_excluidas.csv",
+          "auditorias/observaciones_excluidas.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/observaciones_excluidas.csv": "25154204f8750d1b8d47dfaaf716182b28a4e4aeb31d1ea9362bd6c805383a2c",
+          "auditorias/observaciones_excluidas.pdf": "bbd2b482b134faca82eb4b40be7c57e801502942f4c2722456f73d976cdf2d29"
+        }
+      },
+      {
+        "resultado_id": "resumen_construccion_dataset",
+        "modulo": "configuracion",
+        "funcion_origen": "construir_dataset_analisis",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/resumen_construccion_dataset.csv",
+          "tablas/resumen_construccion_dataset.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/resumen_construccion_dataset.csv": "7ccc48ed75c79219b3707e264c2fef0445123c9cb1bc9192041553798c4f41e1",
+          "tablas/resumen_construccion_dataset.pdf": "8ff030aec6053f95f10c178965c738f0117236b9a00ff1cea15c9ed97aa404a3"
+        }
+      },
+      {
+        "resultado_id": "informe_conformidad_dataset",
+        "modulo": "auditorias",
+        "funcion_origen": "construir_informe_conformidad",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/informe_conformidad_dataset.csv",
+          "auditorias/informe_conformidad_dataset.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/informe_conformidad_dataset.csv": "d439f42a8712eeaa698aa993019d95ab241ea83c7a5f45d713e6b0da4b1ce9a7",
+          "auditorias/informe_conformidad_dataset.pdf": "2b1689dee51e5707350ad3f0bc29dc94728d63157c4c46cf8f9c86acbec1374e"
+        }
+      },
+      {
+        "resultado_id": "resumen_conformidad_dataset",
+        "modulo": "auditorias",
+        "funcion_origen": "construir_informe_conformidad",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/resumen_conformidad_dataset.csv",
+          "auditorias/resumen_conformidad_dataset.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/resumen_conformidad_dataset.csv": "12e4bc84f8712398661168b677054dadcbcd8471efaa0d32dae23d198a0f0822",
+          "auditorias/resumen_conformidad_dataset.pdf": "08c58337e3a1916bd6364b7018bbecfde0c543b32aec5104bb52a9222adaaa6d"
+        }
+      },
+      {
+        "resultado_id": "fronteras_temporales",
+        "modulo": "M05",
+        "funcion_origen": "seleccionar_frontera_temporal",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/fronteras_temporales.csv",
+          "particiones/fronteras_temporales.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/fronteras_temporales.csv": "9c43d89f3a11159254dfc5ff847f88088da93e4ce3a0c1abf318131d4ab8cfb1",
+          "particiones/fronteras_temporales.pdf": "93c8660641023db033b925cf6b29771954aa4eb8678e65e7389248e5dd2e6155"
+        }
+      },
+      {
+        "resultado_id": "dataset_descubrimiento",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_temporales",
+        "tipo_resultado": "dataset",
+        "archivos": [
+          "datasets/dataset_descubrimiento.csv",
+          "datasets/dataset_descubrimiento.pdf"
+        ],
+        "sha256_archivos": {
+          "datasets/dataset_descubrimiento.csv": "3ad3fde0af846ec8e84a1db5c8e1dce8c0cc22c8be82f6c2c74b44495ac49cba",
+          "datasets/dataset_descubrimiento.pdf": "9793d97525663943f23c82cadc2be73d4a1ffc55fedebf13b461f52c8c07dd10"
+        }
+      },
+      {
+        "resultado_id": "dataset_oos",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_temporales",
+        "tipo_resultado": "dataset",
+        "archivos": [
+          "datasets/dataset_oos.csv",
+          "datasets/dataset_oos.pdf"
+        ],
+        "sha256_archivos": {
+          "datasets/dataset_oos.csv": "5716d1c4f94421eb246aa62a154be4abfc34c291937465d980a3cdc395c45501",
+          "datasets/dataset_oos.pdf": "9acad5a62aee7e5cf68a0c319e0294661334ca89e5aaa1e4f07c659d9b5ef772"
+        }
+      },
+      {
+        "resultado_id": "intervalos_fronterizos",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_temporales",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/intervalos_fronterizos.csv",
+          "particiones/intervalos_fronterizos.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/intervalos_fronterizos.csv": "24fac77e4ae5baa349339e1771d1f27bbecca0ad960f4d21dab816b8bc46d61a",
+          "particiones/intervalos_fronterizos.pdf": "7c4be6a066e17ac250ebbbc00456d97779397a8b1dd279860488c27f75c6a1dc"
+        }
+      },
+      {
+        "resultado_id": "resumen_particiones_temporales",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_temporales",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/resumen_particiones_temporales.csv",
+          "particiones/resumen_particiones_temporales.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/resumen_particiones_temporales.csv": "32a3bee9c48fd5f63278228df5df751b8279b0e5e4d2948e14667d7af24e6476",
+          "particiones/resumen_particiones_temporales.pdf": "2ecfe7f76c2f23c1065ab8e46bac724aab85a45a5e830ee0f1c2ebdb15e4682c"
+        }
+      },
+      {
+        "resultado_id": "estadisticos_descriptivos_descubrimiento",
+        "modulo": "M05",
+        "funcion_origen": "analizar_descriptivamente",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/estadisticos_descriptivos_descubrimiento.csv",
+          "tablas/estadisticos_descriptivos_descubrimiento.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/estadisticos_descriptivos_descubrimiento.csv": "de0b76aba6398b0dedd131c434f1b65d9d5a3cd35229d984c134bb974aa2ce7d",
+          "tablas/estadisticos_descriptivos_descubrimiento.pdf": "960c6c67ab0c6720c041c30b1b0e358b8595c3c0fa44bdc6ba8f145864fa47c3"
+        }
+      },
+      {
+        "resultado_id": "correlaciones_descubrimiento",
+        "modulo": "M05",
+        "funcion_origen": "analizar_descriptivamente",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/correlaciones_descubrimiento.csv",
+          "tablas/correlaciones_descubrimiento.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/correlaciones_descubrimiento.csv": "39a0746cf9a3dde3107c7e68b69cb8810a75bbd4e139371695f900e79b95e548",
+          "tablas/correlaciones_descubrimiento.pdf": "c049fac2ef3c1e783ee84d1d580fbea00450254b158e7a8c7a9e528e45b1a22a"
+        }
+      },
+      {
+        "resultado_id": "histogramas_descubrimiento",
+        "modulo": "M05",
+        "funcion_origen": "analizar_descriptivamente",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/histogramas_descubrimiento.png",
+          "graficas/histogramas_descubrimiento.svg",
+          "graficas/histogramas_descubrimiento.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/histogramas_descubrimiento.png": "82a2bda49adf0a4c877f76a61a6b89a24ecc0698ba4a1c0aadf8e7388139b017",
+          "graficas/histogramas_descubrimiento.svg": "d9ab27858818eed696a1b33aa79f60c636814d0666f8eab2575edaa0bb8b21c0",
+          "graficas/histogramas_descubrimiento.pdf": "281d2b52abf01955a6dfa87b11806a1c0b4a45fb4d8a8eff3c41f285cda8864e"
+        }
+      },
+      {
+        "resultado_id": "evolucion_temporal_descubrimiento",
+        "modulo": "M05",
+        "funcion_origen": "analizar_descriptivamente",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/evolucion_temporal_descubrimiento.png",
+          "graficas/evolucion_temporal_descubrimiento.svg",
+          "graficas/evolucion_temporal_descubrimiento.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/evolucion_temporal_descubrimiento.png": "c82b080758a574e16d1e149d19c55270c91cb4d6e9399bebc7e58fac8e444c85",
+          "graficas/evolucion_temporal_descubrimiento.svg": "01620dff64b3b9bfc984152db868d54a1c6b19b0304ff82faf6a98e484eeaeed",
+          "graficas/evolucion_temporal_descubrimiento.pdf": "f8f8a37f62b1fca1e01965d04dece4963d8d2cee1ca8be036247317e857c9fa6"
+        }
+      },
+      {
+        "resultado_id": "dispersion_xy_descubrimiento",
+        "modulo": "M05",
+        "funcion_origen": "analizar_descriptivamente",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/dispersion_xy_descubrimiento.png",
+          "graficas/dispersion_xy_descubrimiento.svg",
+          "graficas/dispersion_xy_descubrimiento.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/dispersion_xy_descubrimiento.png": "f313c2e5971de1844d69eb3ef133e7fc4124dd6f87613742a06a24334345ddaf",
+          "graficas/dispersion_xy_descubrimiento.svg": "2700c3167d5d553bebb1ed8748f71c5d36a2aafa74368f74d54cd009bed596c4",
+          "graficas/dispersion_xy_descubrimiento.pdf": "44e08c5795e18f80d5cdaa6cfb93c1ffc42bf0e22d6a10dc798e8e5802d7aa07"
+        }
+      },
+      {
+        "resultado_id": "cpcv_bloques_evaluados",
+        "modulo": "M05",
+        "funcion_origen": "evaluar_admisibilidad_cpcv",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/cpcv_bloques_evaluados.csv",
+          "particiones/cpcv_bloques_evaluados.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/cpcv_bloques_evaluados.csv": "37e251685426487718a137239695822b1a3a24a88128e0a440f6c7a52062688e",
+          "particiones/cpcv_bloques_evaluados.pdf": "33787052c491427452b22dbc7f2cd652935eabf4e28cca406054c9adf844f8fa"
+        }
+      },
+      {
+        "resultado_id": "cpcv_combinaciones_evaluadas",
+        "modulo": "M05",
+        "funcion_origen": "evaluar_admisibilidad_cpcv",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/cpcv_combinaciones_evaluadas.csv",
+          "particiones/cpcv_combinaciones_evaluadas.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/cpcv_combinaciones_evaluadas.csv": "ca6a17edf8ac661c3fbff06bd347088c82f1b389c966392f09250ca879d21141",
+          "particiones/cpcv_combinaciones_evaluadas.pdf": "d39cd6e6521de43c9c0a46cf1fa9471feb78abe39aca2184afc5493d8a8b9be3"
+        }
+      },
+      {
+        "resultado_id": "cpcv_configuraciones_evaluadas",
+        "modulo": "M05",
+        "funcion_origen": "evaluar_admisibilidad_cpcv",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/cpcv_configuraciones_evaluadas.csv",
+          "particiones/cpcv_configuraciones_evaluadas.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/cpcv_configuraciones_evaluadas.csv": "2b3459889542535a0f2d91f92bab1e2eba7ef5c62d6b7a7619271829501299d6",
+          "particiones/cpcv_configuraciones_evaluadas.pdf": "c7ab4612b55db96274a238581ef8a7d41168527f66a9c3bf17164488d244f3d8"
+        }
+      },
+      {
+        "resultado_id": "cpcv_detalle_embargos",
+        "modulo": "M05",
+        "funcion_origen": "evaluar_admisibilidad_cpcv",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/cpcv_detalle_embargos.csv",
+          "particiones/cpcv_detalle_embargos.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/cpcv_detalle_embargos.csv": "3e4d5d19961617e85e4389a38cc65687614ec51e2ca5b3d2b1b36c4e86fe284b",
+          "particiones/cpcv_detalle_embargos.pdf": "21053e62bec0011964d9b0683d33cfdc0fe34b4e98f46e6c46050291151ffd4e"
+        }
+      },
+      {
+        "resultado_id": "cpcv_particiones_definitivas",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_cpcv",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/cpcv_particiones_definitivas.csv",
+          "particiones/cpcv_particiones_definitivas.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/cpcv_particiones_definitivas.csv": "613fa686a0113021f0af6ff86591ce849565f6d37184487f6f27ce186ea830c3",
+          "particiones/cpcv_particiones_definitivas.pdf": "0398bf6a4b30037ff367510f3aad42c3c4c26eb78c609adab0b3f327ebc2a5f6"
+        }
+      },
+      {
+        "resultado_id": "cpcv_auditoria_particiones",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_cpcv",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/cpcv_auditoria_particiones.csv",
+          "auditorias/cpcv_auditoria_particiones.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/cpcv_auditoria_particiones.csv": "3fb77c8294d61c063df437479ada35fd4763e23d990c27a9dbbf756bf6c1081a",
+          "auditorias/cpcv_auditoria_particiones.pdf": "9e0f2c38159b4926685066b8751500b3473072e12d2df5e3d85ee8e42f74a885"
+        }
+      },
+      {
+        "resultado_id": "cpcv_composicion_particiones",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_cpcv",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/cpcv_composicion_particiones.csv",
+          "particiones/cpcv_composicion_particiones.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/cpcv_composicion_particiones.csv": "a4547feaa848a292f495b875b4c2792d16cb87d21a094ba85e4381c0ff097feb",
+          "particiones/cpcv_composicion_particiones.pdf": "34759356c320e157477a0475515f4ea417e6be50f93a74ee926d617b55ecc7bf"
+        }
+      },
+      {
+        "resultado_id": "validacion_interna_configuraciones_evaluadas",
+        "modulo": "M05",
+        "funcion_origen": "evaluar_admisibilidad_validacion_interna",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/validacion_interna_configuraciones_evaluadas.csv",
+          "particiones/validacion_interna_configuraciones_evaluadas.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/validacion_interna_configuraciones_evaluadas.csv": "e55574abcb5f28618589270d5731470bf3a5d7ebdbc78042b5b4b2a357ae5437",
+          "particiones/validacion_interna_configuraciones_evaluadas.pdf": "5c9a305a075cc9dd0a01ad1a2cd1e92ec6c338f0d649dac5a8077a353416df6b"
+        }
+      },
+      {
+        "resultado_id": "validacion_interna_particiones_evaluadas",
+        "modulo": "M05",
+        "funcion_origen": "evaluar_admisibilidad_validacion_interna",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/validacion_interna_particiones_evaluadas.csv",
+          "particiones/validacion_interna_particiones_evaluadas.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/validacion_interna_particiones_evaluadas.csv": "ea8cd0bbc644ac295fab271ddd910b51a0e7a2e362d4c2654d21758e448a3449",
+          "particiones/validacion_interna_particiones_evaluadas.pdf": "025e6078f3be6a22fef6f96358d75c3f010479317825c316ceb8f1230e606982"
+        }
+      },
+      {
+        "resultado_id": "validacion_interna_divisiones_evaluadas",
+        "modulo": "M05",
+        "funcion_origen": "evaluar_admisibilidad_validacion_interna",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/validacion_interna_divisiones_evaluadas.csv",
+          "particiones/validacion_interna_divisiones_evaluadas.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/validacion_interna_divisiones_evaluadas.csv": "da8e2bad31c125fe2686cfea6df46cf5780a19b73b78b9262551776e887e7144",
+          "particiones/validacion_interna_divisiones_evaluadas.pdf": "79f623381503f2c2162461573978a57abb5b5262a357e51d9629035b4e507eeb"
+        }
+      },
+      {
+        "resultado_id": "validacion_interna_particiones_definitivas",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_internas",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/validacion_interna_particiones_definitivas.csv",
+          "particiones/validacion_interna_particiones_definitivas.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/validacion_interna_particiones_definitivas.csv": "2df697664cca0efb36bbd3d835e1ef4015e4790153880f78f8786552cb6afa51",
+          "particiones/validacion_interna_particiones_definitivas.pdf": "cc855a1ac9c4bffb8687b48dfb9540046c3d56fedf006b7997a3fa4db9645bec"
+        }
+      },
+      {
+        "resultado_id": "validacion_interna_auditoria_particiones",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_internas",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/validacion_interna_auditoria_particiones.csv",
+          "auditorias/validacion_interna_auditoria_particiones.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/validacion_interna_auditoria_particiones.csv": "13ad525ee9d8cedd09d620028160ecb478839c1c8181c5a9b5a248cfc1a0b752",
+          "auditorias/validacion_interna_auditoria_particiones.pdf": "4d35f28346c00f688b721934051ae647a6c4fc5d3594380cb9acd055938ff1b8"
+        }
+      },
+      {
+        "resultado_id": "validacion_interna_composicion_particiones",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_internas",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/validacion_interna_composicion_particiones.csv",
+          "particiones/validacion_interna_composicion_particiones.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/validacion_interna_composicion_particiones.csv": "b66d591cc2874867c78e7de8005dbc38bd7f157abcdb35a3b036adba0107d453",
+          "particiones/validacion_interna_composicion_particiones.pdf": "16c163f98d1dd80fa9f4acbc98a4a72ba9c586c7092e52e3b2f861e1a5114b48"
+        }
+      },
+      {
+        "resultado_id": "cpcv_trayectorias_definitivas",
+        "modulo": "M05",
+        "funcion_origen": "construir_trayectorias_cpcv",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/cpcv_trayectorias_definitivas.csv",
+          "particiones/cpcv_trayectorias_definitivas.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/cpcv_trayectorias_definitivas.csv": "e28dae6a7a08614ad0ca3c1c0b64305edb66fd4a8a29c59ad2b28889cfa44e0d",
+          "particiones/cpcv_trayectorias_definitivas.pdf": "ccb1736deeed6164cb9b673f1bd8cd0be6e5c542a422050f16d7f70047a28fa8"
+        }
+      },
+      {
+        "resultado_id": "cpcv_auditoria_trayectorias",
+        "modulo": "M05",
+        "funcion_origen": "construir_trayectorias_cpcv",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/cpcv_auditoria_trayectorias.csv",
+          "auditorias/cpcv_auditoria_trayectorias.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/cpcv_auditoria_trayectorias.csv": "0bd9d3b34d848e445c6fed6e8e6ae1885bea39e9a094ecc750c8f26a419cc299",
+          "auditorias/cpcv_auditoria_trayectorias.pdf": "e7c7a690e72e3f3d5d5fcaa8ea3aa95844f342bd6e33eded8bf2384e818e4254"
+        }
+      },
+      {
+        "resultado_id": "cpcv_asignaciones_trayectorias",
+        "modulo": "M05",
+        "funcion_origen": "construir_trayectorias_cpcv",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/cpcv_asignaciones_trayectorias.csv",
+          "particiones/cpcv_asignaciones_trayectorias.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/cpcv_asignaciones_trayectorias.csv": "3012121ac224f68f01f9d669e0a1a164091f575fc419a37d5a0e3889a67ffe3e",
+          "particiones/cpcv_asignaciones_trayectorias.pdf": "37e7dbe3416a6ab4d3fc873137c78e862d7e023dc8e6b64f436780e3c0597688"
+        }
+      },
+      {
+        "resultado_id": "walk_forward_particiones_definitivas",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_walk_forward",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/walk_forward_particiones_definitivas.csv",
+          "particiones/walk_forward_particiones_definitivas.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/walk_forward_particiones_definitivas.csv": "2e1ee05f6e80673d17fbbe891c32513f8b4f545d8334df067055026e6d689908",
+          "particiones/walk_forward_particiones_definitivas.pdf": "5702dab5c32e0473a93098b03ad80c8e6eac137f1937a4b3e5bd316b2fc3d3b7"
+        }
+      },
+      {
+        "resultado_id": "walk_forward_auditoria_particiones",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_walk_forward",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/walk_forward_auditoria_particiones.csv",
+          "auditorias/walk_forward_auditoria_particiones.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/walk_forward_auditoria_particiones.csv": "bc7010ddc9d51315802a96c1257608bf09478e36d48ba3694fb3c49e16d4b7fa",
+          "auditorias/walk_forward_auditoria_particiones.pdf": "9a9c51c0278fa1d16aeed4df854ef161baaf2f14d6a29abb3723bed1d85ba618"
+        }
+      },
+      {
+        "resultado_id": "walk_forward_composicion_particiones",
+        "modulo": "M05",
+        "funcion_origen": "construir_particiones_walk_forward",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/walk_forward_composicion_particiones.csv",
+          "particiones/walk_forward_composicion_particiones.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/walk_forward_composicion_particiones.csv": "c05391d44253b8f4e48c1b26e717c3b87a039e877d1770d159f94dfb8c793e7e",
+          "particiones/walk_forward_composicion_particiones.pdf": "ac2839450beffe72df097979bdaf5b6a7595aac2ffacc07b630c5d2bb53fc833"
+        }
+      },
+      {
+        "resultado_id": "diseno_temporal_walk_forward",
+        "modulo": "M05",
+        "funcion_origen": "generar_grafica_diseno_walk_forward",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/diseno_temporal_walk_forward.png",
+          "graficas/diseno_temporal_walk_forward.svg",
+          "graficas/diseno_temporal_walk_forward.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/diseno_temporal_walk_forward.png": "1a234a20eeb17151f41919767d54013ed8ca8d4914f672c19edc3314cd608419",
+          "graficas/diseno_temporal_walk_forward.svg": "8a3dafe5abe459c2da41fb5586beba4efe5321463e726ff70349b69a51448d2b",
+          "graficas/diseno_temporal_walk_forward.pdf": "479ecbe2da4fa1d12fa049a979dd06a68e282d08631cd1a30eab92004ac081a5"
+        }
+      },
+      {
+        "resultado_id": "distribucion_anual_oos",
+        "modulo": "M05",
+        "funcion_origen": "generar_grafica_distribucion_anual_oos",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/distribucion_anual_oos.png",
+          "graficas/distribucion_anual_oos.svg",
+          "graficas/distribucion_anual_oos.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/distribucion_anual_oos.png": "7231596f7952001a4c61ef715a5709ce3a966f71b82bd589a3afbfb5b6f996ef",
+          "graficas/distribucion_anual_oos.svg": "11c11fff543afa923241b6ed39d73b3d68104c7076ac6d8bce695995156a000b",
+          "graficas/distribucion_anual_oos.pdf": "fd995c8744b97ddc0797e39d031bd8d9cf9f2fa71424496328cd061fc1db00f3"
+        }
+      },
+      {
+        "resultado_id": "composicion_particiones_cpcv",
+        "modulo": "M05",
+        "funcion_origen": "generar_grafica_particiones_cpcv",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/composicion_particiones_cpcv.png",
+          "graficas/composicion_particiones_cpcv.svg",
+          "graficas/composicion_particiones_cpcv.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/composicion_particiones_cpcv.png": "a1d224a450038ed0580535f9d7e2e918cb3e4e26e5f59e6a533b8a6c62ee5f86",
+          "graficas/composicion_particiones_cpcv.svg": "5898341c7edd88110232a41552770acbe8fc0985384090786a73e8b18a842956",
+          "graficas/composicion_particiones_cpcv.pdf": "89f5bd3da2a099518cfd072c618fa8c9a5bf25d98ec4cc1aea528d9cdd2cfe94"
+        }
+      },
+      {
+        "resultado_id": "informe_conformidad_m05",
+        "modulo": "M05",
+        "funcion_origen": "construir_contenido_informe_m05",
+        "tipo_resultado": "conclusion",
+        "archivos": [
+          "conclusiones/informe_conformidad_m05.pdf",
+          "conclusiones/informe_conformidad_m05.html"
+        ],
+        "sha256_archivos": {
+          "conclusiones/informe_conformidad_m05.pdf": "3f2c3449e68161d36a3c4b47b74e9dfc512166c21e75fb72f485ef30ecfca4af",
+          "conclusiones/informe_conformidad_m05.html": "b484129d60dffc5b2d51d365bc35eb66b6d02146606596898d1973254965eceb"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_preprocesamiento_dominio",
+        "modulo": "M06",
+        "funcion_origen": "diagnosticar_dominio_predictor",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/diagnostico_preprocesamiento_dominio.csv",
+          "tablas/diagnostico_preprocesamiento_dominio.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/diagnostico_preprocesamiento_dominio.csv": "cf483545c1729f8f5f316ebec14536ecb97f3a145de202a5bbf7d51286c0baa0",
+          "tablas/diagnostico_preprocesamiento_dominio.pdf": "6885b85ed2347acfb9ce125841d015245aa8660c81a9722dccb317f8e4a7f8ca"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_preprocesamiento_extremos",
+        "modulo": "M06",
+        "funcion_origen": "analizar_extremos_predictor",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/diagnostico_preprocesamiento_extremos.csv",
+          "tablas/diagnostico_preprocesamiento_extremos.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/diagnostico_preprocesamiento_extremos.csv": "8217f1350b1a9affb4c5753ef15032f02c09e100a881dba02c309d0c35622ccf",
+          "tablas/diagnostico_preprocesamiento_extremos.pdf": "f1447d6ebbedd57291482b7459aa34a32f18b9b76cd7d849196af9dad3380a06"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_preprocesamiento_anual",
+        "modulo": "M06",
+        "funcion_origen": "analizar_distribucion_anual_predictor",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/diagnostico_preprocesamiento_anual.csv",
+          "tablas/diagnostico_preprocesamiento_anual.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/diagnostico_preprocesamiento_anual.csv": "bb5a98144743be1046b53ba8b4b7a094910660d6f9ac0d8d5302b62410db5179",
+          "tablas/diagnostico_preprocesamiento_anual.pdf": "41814177b21da2e3ea562a52fcccf3d129b43f191d1e0b11d51853902b0cf9d5"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_preprocesamiento_auditoria",
+        "modulo": "M06",
+        "funcion_origen": "diagnosticar_preprocesamiento",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/diagnostico_preprocesamiento_auditoria.csv",
+          "auditorias/diagnostico_preprocesamiento_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/diagnostico_preprocesamiento_auditoria.csv": "eaeee86add060011648911600b378f904ce8e9436fb45badea9ecab67d163f6f",
+          "auditorias/diagnostico_preprocesamiento_auditoria.pdf": "79e6d1f72b43508b50145343dfed9efe92f8de991a6ea878a885b2b85be40370"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_preprocesamiento_caja",
+        "modulo": "M06",
+        "funcion_origen": "diagnosticar_preprocesamiento",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/diagnostico_preprocesamiento_caja.png",
+          "graficas/diagnostico_preprocesamiento_caja.svg",
+          "graficas/diagnostico_preprocesamiento_caja.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/diagnostico_preprocesamiento_caja.png": "a55f81f24f85c4c5c53e249f3a9f44ff9996e350a6e262c70fdd9e3c6964cd70",
+          "graficas/diagnostico_preprocesamiento_caja.svg": "eb1e5b6551d6b8941f01cb84325834be1184d5fb4e31433a928c8d7dd9a102c3",
+          "graficas/diagnostico_preprocesamiento_caja.pdf": "e31eff0be1e00cbeade48c15f1ea56eb0fd0538d090bc2f747e02f35ae1f807a"
+        }
+      },
+      {
+        "resultado_id": "m06_preprocesamiento_valores",
+        "modulo": "M06",
+        "funcion_origen": "preprocesar_x_causal",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/m06_preprocesamiento_valores.csv",
+          "tablas/m06_preprocesamiento_valores.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/m06_preprocesamiento_valores.csv": "80c4874b81d6774c4fa7d89e8aaada7fbe4c2946b8deb3fd7d4b23052059d6ef",
+          "tablas/m06_preprocesamiento_valores.pdf": "72645e5381aa850deec9a972a51cec4fa073b9c9265eaf2a4dac284733870604"
+        }
+      },
+      {
+        "resultado_id": "m06_preprocesamiento_historia",
+        "modulo": "M06",
+        "funcion_origen": "preprocesar_x_causal",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/m06_preprocesamiento_historia.csv",
+          "tablas/m06_preprocesamiento_historia.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/m06_preprocesamiento_historia.csv": "c1bb7911115c7566e1afa4491449ea980617cf280ae5e0d78da87831ab72b45f",
+          "tablas/m06_preprocesamiento_historia.pdf": "0dbfd3eca28c02980c86d7264a759a7bbd15c02cf1b76413767a446ebb975a13"
+        }
+      },
+      {
+        "resultado_id": "m06_preprocesamiento_parametros",
+        "modulo": "M06",
+        "funcion_origen": "preprocesar_x_causal",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/m06_preprocesamiento_parametros.csv",
+          "tablas/m06_preprocesamiento_parametros.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/m06_preprocesamiento_parametros.csv": "893e782be3dc525bf94ecd34037cfacc3244a5435a65f136bbb0e9e995bfcf80",
+          "tablas/m06_preprocesamiento_parametros.pdf": "05a1a4f36f98471e0f523e6a4d856c07e100252d71b5562f0c4427c72edcfaea"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_objetivo_estadisticos",
+        "modulo": "M06",
+        "funcion_origen": "analizar_estadisticamente_objetivo",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/diagnostico_objetivo_estadisticos.csv",
+          "tablas/diagnostico_objetivo_estadisticos.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/diagnostico_objetivo_estadisticos.csv": "44ab8f2d6269ec82f00ce3c42bf586a8387ba771c8ccb65f40c8130bcc3591c0",
+          "tablas/diagnostico_objetivo_estadisticos.pdf": "e057253cc8a00d1f9312d0fae05cea936c948662ca3f9d469f357c9506a98673"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_objetivo_cuantiles",
+        "modulo": "M06",
+        "funcion_origen": "analizar_estadisticamente_objetivo",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/diagnostico_objetivo_cuantiles.csv",
+          "tablas/diagnostico_objetivo_cuantiles.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/diagnostico_objetivo_cuantiles.csv": "10077d15ee62ea91b8ddc9d3bb8e7fae5a27dcce9264b138c4f4b20bf9d4555b",
+          "tablas/diagnostico_objetivo_cuantiles.pdf": "c73caf387b54bee906bafb300143519b275f768623c3e5d11347a11cfe22d26c"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_objetivo_autocorrelacion",
+        "modulo": "M06",
+        "funcion_origen": "analizar_estadisticamente_objetivo",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/diagnostico_objetivo_autocorrelacion.csv",
+          "tablas/diagnostico_objetivo_autocorrelacion.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/diagnostico_objetivo_autocorrelacion.csv": "efbb43dea8fc73e8b633ee47b85a8f028da6d874213a704a85e83cd1dfaac187",
+          "tablas/diagnostico_objetivo_autocorrelacion.pdf": "a32295a7aedd075f7eb3397e5d271e6a471ce881cdce0b8d65eb21d02394a84f"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_objetivo_auditoria",
+        "modulo": "M06",
+        "funcion_origen": "analizar_estadisticamente_objetivo",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/diagnostico_objetivo_auditoria.csv",
+          "auditorias/diagnostico_objetivo_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/diagnostico_objetivo_auditoria.csv": "f2e769b744798d8d111d590ce38b9d4019665645f02dd96d36b4d64b0f9d733e",
+          "auditorias/diagnostico_objetivo_auditoria.pdf": "c6de99b6de4925d0fa6bde7e88a41fa844aa1827c4f1e5a3c0c37e2b50fb5ba9"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_objetivo_histograma",
+        "modulo": "M06",
+        "funcion_origen": "analizar_estadisticamente_objetivo",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/diagnostico_objetivo_histograma.png",
+          "graficas/diagnostico_objetivo_histograma.svg",
+          "graficas/diagnostico_objetivo_histograma.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/diagnostico_objetivo_histograma.png": "fbc984bff370ff5129b14f98d7f940072ac0e273bce9399b9db55b1f45ca796a",
+          "graficas/diagnostico_objetivo_histograma.svg": "fc2384b75673988c6a8bf729a54d510c04e4d585f798bbffef00476ab841c5d4",
+          "graficas/diagnostico_objetivo_histograma.pdf": "a8950abc4de4b0696340165bd34812368f8cec1777689a79e734705c01906193"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_objetivo_caja",
+        "modulo": "M06",
+        "funcion_origen": "analizar_estadisticamente_objetivo",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/diagnostico_objetivo_caja.png",
+          "graficas/diagnostico_objetivo_caja.svg",
+          "graficas/diagnostico_objetivo_caja.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/diagnostico_objetivo_caja.png": "020e91b741996627e2689b9058a212c3cfd899080cb4b45aea694722a2c996da",
+          "graficas/diagnostico_objetivo_caja.svg": "7de406c08fd86c91536eb9ca2913e584d49595245029cf5a3e055d8257614608",
+          "graficas/diagnostico_objetivo_caja.pdf": "b926377b2dfb30adbf1649c5f0a270690a7894a2ad859f907f98db9ae89493f9"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_objetivo_temporal",
+        "modulo": "M06",
+        "funcion_origen": "analizar_estadisticamente_objetivo",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/diagnostico_objetivo_temporal.png",
+          "graficas/diagnostico_objetivo_temporal.svg",
+          "graficas/diagnostico_objetivo_temporal.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/diagnostico_objetivo_temporal.png": "74fee82f95fbbf92c4163b28af14e4394aa9d713e02d25ca5f69e73fec6a1d6f",
+          "graficas/diagnostico_objetivo_temporal.svg": "e31620ac290c1a466769e18a46c78edc8d4aca49562643ef3f449164628496b6",
+          "graficas/diagnostico_objetivo_temporal.pdf": "1a51a179390b2955a1bbe9048805792a8d897df93fc7b4b8e0451875b0621f3a"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_objetivo_qq",
+        "modulo": "M06",
+        "funcion_origen": "analizar_estadisticamente_objetivo",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/diagnostico_objetivo_qq.png",
+          "graficas/diagnostico_objetivo_qq.svg",
+          "graficas/diagnostico_objetivo_qq.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/diagnostico_objetivo_qq.png": "03545794547d33750e0ebc66e5c1c36d70309265cdd76207418c5628ba6045fe",
+          "graficas/diagnostico_objetivo_qq.svg": "8cda11c6829cdcb92b8778ae5e3db2cfddf1313270eaa2a60eeff78a6eb034cc",
+          "graficas/diagnostico_objetivo_qq.pdf": "57716d209a1547aab6bcb9dc62e999df102ae7eccb681144b0cd01d0925fad77"
+        }
+      },
+      {
+        "resultado_id": "diagnostico_objetivo_acf",
+        "modulo": "M06",
+        "funcion_origen": "analizar_estadisticamente_objetivo",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/diagnostico_objetivo_acf.png",
+          "graficas/diagnostico_objetivo_acf.svg",
+          "graficas/diagnostico_objetivo_acf.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/diagnostico_objetivo_acf.png": "a87e8a5095924aac37bbb7de90b9301d012c5cace4871f16b80a315963c99c5a",
+          "graficas/diagnostico_objetivo_acf.svg": "b295ea65cad9ffc2bdc0b4da2e3331b98c117d8ac1cf8eb63ead4473255ca62b",
+          "graficas/diagnostico_objetivo_acf.pdf": "06d7654605930c863ebddfe2b75832163594411420d7d27dbad1b45a52adf73a"
+        }
+      },
+      {
+        "resultado_id": "ols_descriptiva_coeficientes",
+        "modulo": "M06",
+        "funcion_origen": "analizar_regresion_ols_descriptiva",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/ols_descriptiva_coeficientes.csv",
+          "tablas/ols_descriptiva_coeficientes.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/ols_descriptiva_coeficientes.csv": "d1b6d2967228d1f8e114dc74889a1acc05a036786ed1eb904d5a06584c5ab9f3",
+          "tablas/ols_descriptiva_coeficientes.pdf": "7109d3d606887a59952217bc99c575f7408b6354ec42be843a4f8832cc05c012"
+        }
+      },
+      {
+        "resultado_id": "ols_descriptiva_metricas",
+        "modulo": "M06",
+        "funcion_origen": "analizar_regresion_ols_descriptiva",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/ols_descriptiva_metricas.csv",
+          "metricas/ols_descriptiva_metricas.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/ols_descriptiva_metricas.csv": "f000a93fd95d6b8c92799349838e77397a90f1a64d8089553494caaa029a6973",
+          "metricas/ols_descriptiva_metricas.pdf": "7d1f3a0cfbcc5c797deb7f9d0a5d61174e76e7d63e7b83f31d36d348e097ea14"
+        }
+      },
+      {
+        "resultado_id": "ols_descriptiva_observaciones_ajustadas",
+        "modulo": "M06",
+        "funcion_origen": "analizar_regresion_ols_descriptiva",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/ols_descriptiva_observaciones_ajustadas.csv",
+          "tablas/ols_descriptiva_observaciones_ajustadas.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/ols_descriptiva_observaciones_ajustadas.csv": "fc927df22a84716e801fd3e91a590a25c4d82b31f7cb4d3ecba0a4e692993c07",
+          "tablas/ols_descriptiva_observaciones_ajustadas.pdf": "0f495d878efe91232c66b2118d12547cdfac38fd56e9a60a725e933ef0cacfa0"
+        }
+      },
+      {
+        "resultado_id": "ols_descriptiva_autocorrelacion_residuos",
+        "modulo": "M06",
+        "funcion_origen": "analizar_regresion_ols_descriptiva",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/ols_descriptiva_autocorrelacion_residuos.csv",
+          "tablas/ols_descriptiva_autocorrelacion_residuos.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/ols_descriptiva_autocorrelacion_residuos.csv": "486df7a590efb750983f6bdc1734c37ab09faa12734aa67cf33842fe1f1c07cc",
+          "tablas/ols_descriptiva_autocorrelacion_residuos.pdf": "9fea675164dd36ee51b2b13dc653241ca5088f138c240e123341dc21fde4d7fb"
+        }
+      },
+      {
+        "resultado_id": "ols_descriptiva_auditoria",
+        "modulo": "M06",
+        "funcion_origen": "analizar_regresion_ols_descriptiva",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/ols_descriptiva_auditoria.csv",
+          "auditorias/ols_descriptiva_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/ols_descriptiva_auditoria.csv": "51d51d3305c423ebce87c9fb7397d5d79e48508432af9b3d5046f9b8ddb03d9e",
+          "auditorias/ols_descriptiva_auditoria.pdf": "ad3ec8811a6a2d48e0af2dee728f68ee851ae4d66a1c406c9c8e5e968051eecf"
+        }
+      },
+      {
+        "resultado_id": "ols_descriptiva_regresion",
+        "modulo": "M06",
+        "funcion_origen": "analizar_regresion_ols_descriptiva",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/ols_descriptiva_regresion.png",
+          "graficas/ols_descriptiva_regresion.svg",
+          "graficas/ols_descriptiva_regresion.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/ols_descriptiva_regresion.png": "1d314b96668d988f5f0791f558b4f95d635774cffcfc0a2cdabdf8bad810537a",
+          "graficas/ols_descriptiva_regresion.svg": "2e43e309fb3d8371065c1242793fe7631ababd674cb86fc091c6d0b55c430c54",
+          "graficas/ols_descriptiva_regresion.pdf": "07ab0d399a39c96c8e14e28c14cb61c961bae5bd9e83af1c1140733f0a593da5"
+        }
+      },
+      {
+        "resultado_id": "ols_descriptiva_residuos_ajustados",
+        "modulo": "M06",
+        "funcion_origen": "analizar_regresion_ols_descriptiva",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/ols_descriptiva_residuos_ajustados.png",
+          "graficas/ols_descriptiva_residuos_ajustados.svg",
+          "graficas/ols_descriptiva_residuos_ajustados.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/ols_descriptiva_residuos_ajustados.png": "3f25f0a92939e4fd02b227fa2955f7af7760e6651ebad0328fc4cc3d20da3bf6",
+          "graficas/ols_descriptiva_residuos_ajustados.svg": "bafa74d956f2ae96bed3da715634f9d65463447cb6028d9bcba4cd5043afee93",
+          "graficas/ols_descriptiva_residuos_ajustados.pdf": "421ac612ce8fdb5f7d2038c586567abdbb2a2e7d0f298fe9f645c5cce4379738"
+        }
+      },
+      {
+        "resultado_id": "ols_descriptiva_histograma_residuos",
+        "modulo": "M06",
+        "funcion_origen": "analizar_regresion_ols_descriptiva",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/ols_descriptiva_histograma_residuos.png",
+          "graficas/ols_descriptiva_histograma_residuos.svg",
+          "graficas/ols_descriptiva_histograma_residuos.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/ols_descriptiva_histograma_residuos.png": "44cc8fa3ca6b604aeb5556b26a2ba52fc50c36b4aa2ba7c4d6119fe946de15ac",
+          "graficas/ols_descriptiva_histograma_residuos.svg": "2aec2c9a47ad0c913ea8714da0abba791377c513282ff7aa26176eb282ed99ec",
+          "graficas/ols_descriptiva_histograma_residuos.pdf": "4b822d8de96c736f10a71a712e3ba6cc33b51d6dd42547595225b1602782ba29"
+        }
+      },
+      {
+        "resultado_id": "ols_descriptiva_residuos_temporal",
+        "modulo": "M06",
+        "funcion_origen": "analizar_regresion_ols_descriptiva",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/ols_descriptiva_residuos_temporal.png",
+          "graficas/ols_descriptiva_residuos_temporal.svg",
+          "graficas/ols_descriptiva_residuos_temporal.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/ols_descriptiva_residuos_temporal.png": "c725c4d6d86549142a086836f13f90efcf3e6f0278165d22bba047c74fbdb357",
+          "graficas/ols_descriptiva_residuos_temporal.svg": "f55d32f09f93627a65835a7567d097fe87a54793621c4092e22c319f517582f2",
+          "graficas/ols_descriptiva_residuos_temporal.pdf": "ec7c9d1a382d1537e828786116206cc2ae94bfe55d233dc8bdb6711cc2a19471"
+        }
+      },
+      {
+        "resultado_id": "ols_descriptiva_qq_residuos",
+        "modulo": "M06",
+        "funcion_origen": "analizar_regresion_ols_descriptiva",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/ols_descriptiva_qq_residuos.png",
+          "graficas/ols_descriptiva_qq_residuos.svg",
+          "graficas/ols_descriptiva_qq_residuos.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/ols_descriptiva_qq_residuos.png": "add5eeed99a968699a0f0617f4930af0d4678b6832a26fdb7a8351ed58d2d958",
+          "graficas/ols_descriptiva_qq_residuos.svg": "7f0b312a167e1af0efc4bb353f44174f01cda5791b9604d1779615e59b2521a2",
+          "graficas/ols_descriptiva_qq_residuos.pdf": "a38b833a397e5b12aa60552ed5e5610756d191c6d4b53b138fb00ec059d8a5ed"
+        }
+      },
+      {
+        "resultado_id": "ols_descriptiva_acf_residuos",
+        "modulo": "M06",
+        "funcion_origen": "analizar_regresion_ols_descriptiva",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/ols_descriptiva_acf_residuos.png",
+          "graficas/ols_descriptiva_acf_residuos.svg",
+          "graficas/ols_descriptiva_acf_residuos.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/ols_descriptiva_acf_residuos.png": "5b078265dad815f2c7fe26ba29ce76718de24a284f6dd3c60a710cda918d9800",
+          "graficas/ols_descriptiva_acf_residuos.svg": "c4d29d83a077bfbb143769978679c2056f66f2fb59db63d44bc59f0f0488ac32",
+          "graficas/ols_descriptiva_acf_residuos.pdf": "0d321d9ca36dad641e23999404ec46a1524a2cf86db9c410513e966bbeaf8eed"
+        }
+      },
+      {
+        "resultado_id": "newey_west_inferencia_hac",
+        "modulo": "M06",
+        "funcion_origen": "analizar_inferencia_newey_west",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/newey_west_inferencia_hac.csv",
+          "metricas/newey_west_inferencia_hac.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/newey_west_inferencia_hac.csv": "16387690b4afc7f09e215a3f88f4eec38a8752dba51fd94b2e6e9daf64f994bd",
+          "metricas/newey_west_inferencia_hac.pdf": "3787c44947ee6199af7a0b3d8b657d8d8a84c48a50cc002108b73dc070dcd87f"
+        }
+      },
+      {
+        "resultado_id": "newey_west_comparativa_ols_hac",
+        "modulo": "M06",
+        "funcion_origen": "analizar_inferencia_newey_west",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/newey_west_comparativa_ols_hac.csv",
+          "metricas/newey_west_comparativa_ols_hac.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/newey_west_comparativa_ols_hac.csv": "191473a93fa7f58b5182d49cbc3f73d0352d0cc90bd45c41558935d6492aa4c9",
+          "metricas/newey_west_comparativa_ols_hac.pdf": "b137657588ed6d3e8238a6f7ce07fdb0054bd96b5a64a04e374fa2bcdfe5730c"
+        }
+      },
+      {
+        "resultado_id": "newey_west_covarianza_ols",
+        "modulo": "M06",
+        "funcion_origen": "analizar_inferencia_newey_west",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/newey_west_covarianza_ols.csv",
+          "tablas/newey_west_covarianza_ols.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/newey_west_covarianza_ols.csv": "ae103eb0dc34c2f8c9540ea41320f3c134b532cb62cc66e6ba34ae130042997b",
+          "tablas/newey_west_covarianza_ols.pdf": "abc7d71922860f00b69c35b47a9087a501d24cfe00fd8fb319f6deebea92c011"
+        }
+      },
+      {
+        "resultado_id": "newey_west_covarianza_hac",
+        "modulo": "M06",
+        "funcion_origen": "analizar_inferencia_newey_west",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/newey_west_covarianza_hac.csv",
+          "tablas/newey_west_covarianza_hac.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/newey_west_covarianza_hac.csv": "53e8344223de70e369acade6a8e344daedece2eb4948a53bfa347999452cc6f7",
+          "tablas/newey_west_covarianza_hac.pdf": "1d82b18fcc739c9b522002234834d334a2031aefb0494e70c72020374c8d2d71"
+        }
+      },
+      {
+        "resultado_id": "newey_west_auditoria",
+        "modulo": "M06",
+        "funcion_origen": "analizar_inferencia_newey_west",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/newey_west_auditoria.csv",
+          "auditorias/newey_west_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/newey_west_auditoria.csv": "812ccd40dcbec686153ccc1e202bce2fdfaafee05b84899f749b7a12471a3679",
+          "auditorias/newey_west_auditoria.pdf": "a05d1d59eff05729054030426995515cee6f20e1e45ff0b378a509cee3ff706f"
+        }
+      },
+      {
+        "resultado_id": "newey_west_intervalos_confianza",
+        "modulo": "M06",
+        "funcion_origen": "analizar_inferencia_newey_west",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/newey_west_intervalos_confianza.png",
+          "graficas/newey_west_intervalos_confianza.svg",
+          "graficas/newey_west_intervalos_confianza.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/newey_west_intervalos_confianza.png": "69326632c6daeae340d7709ca0211d4744929a18595f65d70319d522feb1de59",
+          "graficas/newey_west_intervalos_confianza.svg": "b8fc243a9ebf7d6aace8676a02da4e6004f0510fd27ca9197bd80e22a5c842f2",
+          "graficas/newey_west_intervalos_confianza.pdf": "9db0f939fccd4bdd528587263cd57e0163c45fc354f91e0f856fc7caaf2ff80a"
+        }
+      },
+      {
+        "resultado_id": "contrastes_hipotesis_hac",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contrastes_hipotesis_hac",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/contrastes_hipotesis_hac.csv",
+          "metricas/contrastes_hipotesis_hac.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/contrastes_hipotesis_hac.csv": "8979d6c6f4be7be1d3c4ca62b3531460b1aa7a83335a8c4c7f3432e90d7841cd",
+          "metricas/contrastes_hipotesis_hac.pdf": "e4df6f91052647613464ac9b3c2a5de9e5365fab9d24e8775762d7a9a97af78b"
+        }
+      },
+      {
+        "resultado_id": "direccion_efecto_hac",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contrastes_hipotesis_hac",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/direccion_efecto_hac.csv",
+          "tablas/direccion_efecto_hac.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/direccion_efecto_hac.csv": "33e4884f49e5f593ff172032a4ef97b7dc09ee46348cc4e221ac163b786f7d87",
+          "tablas/direccion_efecto_hac.pdf": "cd15d186655be506a802e5d8c49660576eadbda42e947b82d2ff96f1f716b74d"
+        }
+      },
+      {
+        "resultado_id": "contrastes_hipotesis_auditoria",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contrastes_hipotesis_hac",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/contrastes_hipotesis_auditoria.csv",
+          "auditorias/contrastes_hipotesis_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/contrastes_hipotesis_auditoria.csv": "74285818ec328958b227fefd6a98ff7e36af54b95d8d237299d93dfd7f38917d",
+          "auditorias/contrastes_hipotesis_auditoria.pdf": "765859d0569baf5ef248ee997333daf0a9e0bcba43fcaf8b29ffd7d7b3846da3"
+        }
+      },
+      {
+        "resultado_id": "contrastes_hipotesis_p_valores",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contrastes_hipotesis_hac",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/contrastes_hipotesis_p_valores.png",
+          "graficas/contrastes_hipotesis_p_valores.svg",
+          "graficas/contrastes_hipotesis_p_valores.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/contrastes_hipotesis_p_valores.png": "e10f98ebc1c5ee8f2d21730ae5a9e3778d6cd1abe932697bf487289a04a93bfc",
+          "graficas/contrastes_hipotesis_p_valores.svg": "92e1251e05cb77d06a236266e9a249cb0d64b407d1a896f0905bc5c24d357df9",
+          "graficas/contrastes_hipotesis_p_valores.pdf": "895e55dae657750eac0a219879570392918e58d2434beed2359a3bda34c9ba13"
+        }
+      },
+      {
+        "resultado_id": "terciles_umbrales",
+        "modulo": "M06",
+        "funcion_origen": "analizar_descriptivamente_terciles",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/terciles_umbrales.csv",
+          "tablas/terciles_umbrales.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/terciles_umbrales.csv": "8236456d9c9ec7441dd256c85c49ba5e8fc1d8b7954871f78c6a1368eb8c58cb",
+          "tablas/terciles_umbrales.pdf": "860a2cb6bd0a508c1033af71aa8f40608f21cf7d0acf47616cde8b008e488af8"
+        }
+      },
+      {
+        "resultado_id": "terciles_observaciones_clasificadas",
+        "modulo": "M06",
+        "funcion_origen": "analizar_descriptivamente_terciles",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/terciles_observaciones_clasificadas.csv",
+          "tablas/terciles_observaciones_clasificadas.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/terciles_observaciones_clasificadas.csv": "5203b30b7b180a1e1d845e1d81cd6e18c95c31b2f9d6e5e49a154db85b5b781b",
+          "tablas/terciles_observaciones_clasificadas.pdf": "a593880e54ea5082632680b87bc75f0735052027a8fb261d63378904acc1f110"
+        }
+      },
+      {
+        "resultado_id": "terciles_estadisticos",
+        "modulo": "M06",
+        "funcion_origen": "analizar_descriptivamente_terciles",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/terciles_estadisticos.csv",
+          "tablas/terciles_estadisticos.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/terciles_estadisticos.csv": "bb4df8d3fb2ff7db48388d4f8476f2428a5c411eb4c99bd60743d0fdf2c44a2c",
+          "tablas/terciles_estadisticos.pdf": "ce11deef5147ed32253b8c68bec71c0e773fb0ecedc90ccfe749d6dbe1b60047"
+        }
+      },
+      {
+        "resultado_id": "terciles_diferencias",
+        "modulo": "M06",
+        "funcion_origen": "analizar_descriptivamente_terciles",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/terciles_diferencias.csv",
+          "metricas/terciles_diferencias.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/terciles_diferencias.csv": "197bd4911bd207b86139edc9d86e561d9f5c933987a0c82060f0b1db879d1b43",
+          "metricas/terciles_diferencias.pdf": "da2e8cb853acd937a090c947612c3b3e8e9691ff4f7e675efddfe485d32c3dde"
+        }
+      },
+      {
+        "resultado_id": "terciles_auditoria",
+        "modulo": "M06",
+        "funcion_origen": "analizar_descriptivamente_terciles",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/terciles_auditoria.csv",
+          "auditorias/terciles_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/terciles_auditoria.csv": "cba71f5329d7b371e038763127edd9339137683680b11d7e6732b1ea45f89150",
+          "auditorias/terciles_auditoria.pdf": "bb26ed7618992ba880e2c2760f2698f67e2707c3297be77b84f395f6760b43ed"
+        }
+      },
+      {
+        "resultado_id": "terciles_frecuencias",
+        "modulo": "M06",
+        "funcion_origen": "analizar_descriptivamente_terciles",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/terciles_frecuencias.png",
+          "graficas/terciles_frecuencias.svg",
+          "graficas/terciles_frecuencias.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/terciles_frecuencias.png": "a9866cb6f253ab5d04d674ba400d25b9cd3cab680d504870bb2389844b825db7",
+          "graficas/terciles_frecuencias.svg": "a093fbbae077a55f2144ce97d558db6bf95ab29577942f2398249867fe339376",
+          "graficas/terciles_frecuencias.pdf": "76aa5564c1e42b21b27b6572345089883597a97c3b5893067343d62bf9e07aeb"
+        }
+      },
+      {
+        "resultado_id": "terciles_medias_medianas",
+        "modulo": "M06",
+        "funcion_origen": "analizar_descriptivamente_terciles",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/terciles_medias_medianas.png",
+          "graficas/terciles_medias_medianas.svg",
+          "graficas/terciles_medias_medianas.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/terciles_medias_medianas.png": "16aba5419966f116836da9b21fef801a19d33b90ea6557fa15c26c30788687f3",
+          "graficas/terciles_medias_medianas.svg": "c372ad0c777347adb78235add9cf517e9942472f177efd120fccb694dff455a9",
+          "graficas/terciles_medias_medianas.pdf": "e86b266d8016793f37795af3895e4a4649a626d2ab986f03754ed38b28fcc2c2"
+        }
+      },
+      {
+        "resultado_id": "terciles_distribuciones",
+        "modulo": "M06",
+        "funcion_origen": "analizar_descriptivamente_terciles",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/terciles_distribuciones.png",
+          "graficas/terciles_distribuciones.svg",
+          "graficas/terciles_distribuciones.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/terciles_distribuciones.png": "6583ce1e7d13a63daa7a8e30b790dc39498e0109e232c8b0e435c500c7ce2b75",
+          "graficas/terciles_distribuciones.svg": "4b14e97fbe58cef1bf38c3e378f0a7eccd9582d700e1fb2fe54fb8de3d87cfaf",
+          "graficas/terciles_distribuciones.pdf": "358d50f79a3b2fc76003ef394b826af430e2e1d2ed5b586454ee89c1e287fedf"
+        }
+      },
+      {
+        "resultado_id": "terciles_evolucion_temporal",
+        "modulo": "M06",
+        "funcion_origen": "analizar_descriptivamente_terciles",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/terciles_evolucion_temporal.png",
+          "graficas/terciles_evolucion_temporal.svg",
+          "graficas/terciles_evolucion_temporal.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/terciles_evolucion_temporal.png": "6be906e11c883cfd40640f89c1b2f3915e9f8d6c28bec73d936b1668f5a41235",
+          "graficas/terciles_evolucion_temporal.svg": "c83be994dc43b7aaf72f7f8332086feed5930e6c615c66fcdee25b703f1d191d",
+          "graficas/terciles_evolucion_temporal.pdf": "b08a753d12a26e53e15716cf249ef83a1093cc6b7d1550a7f4de09f77d4ec778"
+        }
+      },
+      {
+        "resultado_id": "monotonia_evaluacion",
+        "modulo": "M06",
+        "funcion_origen": "analizar_monotonia_terciles",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/monotonia_evaluacion.csv",
+          "metricas/monotonia_evaluacion.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/monotonia_evaluacion.csv": "b8a9a04d5823607618608309d55719c3865b2d1923f80b6cb3d9f2544d6e9a35",
+          "metricas/monotonia_evaluacion.pdf": "94a680ceccba52147678eec1ed706f83ba62caa4fdd246aa3f6c614b5afe550f"
+        }
+      },
+      {
+        "resultado_id": "monotonia_correlaciones_ordinales",
+        "modulo": "M06",
+        "funcion_origen": "analizar_monotonia_terciles",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/monotonia_correlaciones_ordinales.csv",
+          "metricas/monotonia_correlaciones_ordinales.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/monotonia_correlaciones_ordinales.csv": "599e26ff52a60e3ff9aeea2bd55302af1f1c678749b9f73b0904856edc363950",
+          "metricas/monotonia_correlaciones_ordinales.pdf": "75e32868d7801908a7bcb9965879d8c811e4ae68ddab9cfb2533668706a4530e"
+        }
+      },
+      {
+        "resultado_id": "monotonia_coherencia_indicadores",
+        "modulo": "M06",
+        "funcion_origen": "analizar_monotonia_terciles",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/monotonia_coherencia_indicadores.csv",
+          "tablas/monotonia_coherencia_indicadores.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/monotonia_coherencia_indicadores.csv": "9d652f8eb214111e53b2f704693fe2511d0595096a32359c719e04b0ecc7a68a",
+          "tablas/monotonia_coherencia_indicadores.pdf": "294c121a4b4208390ee9b404779e215012c60cc5a474cd1ccec12eca86fcbb08"
+        }
+      },
+      {
+        "resultado_id": "monotonia_auditoria",
+        "modulo": "M06",
+        "funcion_origen": "analizar_monotonia_terciles",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/monotonia_auditoria.csv",
+          "auditorias/monotonia_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/monotonia_auditoria.csv": "897b2a6246e94f5a37fe77e85e32f435be8d94c7005f8c4d4b44d88195933d22",
+          "auditorias/monotonia_auditoria.pdf": "4db5b482e3b7e83964217b3983193f652011b4bd11fdeabfaeac9b23a4aa5573"
+        }
+      },
+      {
+        "resultado_id": "monotonia_perfiles",
+        "modulo": "M06",
+        "funcion_origen": "analizar_monotonia_terciles",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/monotonia_perfiles.png",
+          "graficas/monotonia_perfiles.svg",
+          "graficas/monotonia_perfiles.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/monotonia_perfiles.png": "f57fd4215867efc65bf4c201a0022d7f60c87eb48fc3b460b8d1c74695a0e988",
+          "graficas/monotonia_perfiles.svg": "7378e573c02f931c52233c49b1f417dcce54a2eaafcf6a36d56169b3ed8ab0c0",
+          "graficas/monotonia_perfiles.pdf": "e1bc4e0868a6b361247f5e14f8ef5ee1b491e5b8d5445daefb9d520df341956a"
+        }
+      },
+      {
+        "resultado_id": "monotonia_indices",
+        "modulo": "M06",
+        "funcion_origen": "analizar_monotonia_terciles",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/monotonia_indices.png",
+          "graficas/monotonia_indices.svg",
+          "graficas/monotonia_indices.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/monotonia_indices.png": "fc6149b49e99e512f3ddff203c209f8d14a2b3af64fb0307de892288c1677171",
+          "graficas/monotonia_indices.svg": "5df683cd2c616f43e7e35a1e0e068b54feea250b77b84ade4c779fbe09e947c2",
+          "graficas/monotonia_indices.pdf": "0a1295d6f40f02170d676ca061d591fbee1e8cac92d8f4deec481677ee157a8b"
+        }
+      },
+      {
+        "resultado_id": "monotonia_diferencias",
+        "modulo": "M06",
+        "funcion_origen": "analizar_monotonia_terciles",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/monotonia_diferencias.png",
+          "graficas/monotonia_diferencias.svg",
+          "graficas/monotonia_diferencias.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/monotonia_diferencias.png": "6a1753dc055261ea4bdffff80d2949ff92593567b2f3da608254d68ae08108d9",
+          "graficas/monotonia_diferencias.svg": "0970a592213b1965a417af5e7e9e3b24fe9539d988479ce488d691df3fbdf939",
+          "graficas/monotonia_diferencias.pdf": "e75f92d377d070c5017a8baecdd41db598ed3c64bd57e2208cf01d6a91fcaab5"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_ic_spearman",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/subperiodos_ic_spearman.csv",
+          "metricas/subperiodos_ic_spearman.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/subperiodos_ic_spearman.csv": "2a747a8b53d3f082b2053fdcf3d610230033cb22522065a67668d3c74c46781b",
+          "metricas/subperiodos_ic_spearman.pdf": "4c4f0b928f65939fc992e38bac5dbff1f4c5948e3bf71bc592283f5cd1f42834"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_particiones",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "particion",
+        "archivos": [
+          "particiones/subperiodos_particiones.csv",
+          "particiones/subperiodos_particiones.pdf"
+        ],
+        "sha256_archivos": {
+          "particiones/subperiodos_particiones.csv": "a9297cc83b76ded683c1d877e22491d2ef41f27ce948d843004b3fd4b2a012ff",
+          "particiones/subperiodos_particiones.pdf": "33189a1d0010b43f0f26eca925bc18abb2d965a63a0693757f1eeb9087c89576"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_descriptivos",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/subperiodos_descriptivos.csv",
+          "tablas/subperiodos_descriptivos.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/subperiodos_descriptivos.csv": "ec335770551c6d5e3a5ad992986686c3fc03c19a5a7ce0bdf24c76765368c511",
+          "tablas/subperiodos_descriptivos.pdf": "7117af2b4791f06e15e560aa860c1833b3d1fef2e67a8df563177ec9f517be7b"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_regresiones",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/subperiodos_regresiones.csv",
+          "metricas/subperiodos_regresiones.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/subperiodos_regresiones.csv": "e531c0adf768ce460c35aa5faf70b439f9c03c1b54de991ca9516574084920a6",
+          "metricas/subperiodos_regresiones.pdf": "f02b4c52bc439382b8572d5f000233d5af4fb7a49e1e98472bfae79e2bb049ba"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_observaciones",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/subperiodos_observaciones.csv",
+          "tablas/subperiodos_observaciones.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/subperiodos_observaciones.csv": "19fd5da15d329f9d07f5740c48eef09146630eef4010ef5c37e16383146c55e1",
+          "tablas/subperiodos_observaciones.pdf": "0f4ee363c2ef47e3df0b5c2749b872e8bf696e31a3d511489730258abcc004d1"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_estabilidad",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/subperiodos_estabilidad.csv",
+          "metricas/subperiodos_estabilidad.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/subperiodos_estabilidad.csv": "606d7f8544eeae34b2d2832f0fa705ac902b088060b034f43e227ad634b59b8f",
+          "metricas/subperiodos_estabilidad.pdf": "b4ab425406ca238ec004cef1d3ce53302ed596ec25b8ba2c7c9f19cfddd51a3f"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_auditoria",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/subperiodos_auditoria.csv",
+          "auditorias/subperiodos_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/subperiodos_auditoria.csv": "cf27f1b67bded128bcfd051de8456c1105899e686b1b7a6599d0c0e516d5e091",
+          "auditorias/subperiodos_auditoria.pdf": "1951f2d97f9e4fc9d1cffcab72b1beb61be8a719fa62d2f4f951cd24e939c111"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_ic_evolucion",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/subperiodos_ic_evolucion.png",
+          "graficas/subperiodos_ic_evolucion.svg",
+          "graficas/subperiodos_ic_evolucion.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/subperiodos_ic_evolucion.png": "478b986023a797067bc147ce9864b95aee4655c6dd5d299a5b4c27cadeb30b9f",
+          "graficas/subperiodos_ic_evolucion.svg": "a3168dc629d31f1db8210b31de638a1ede70e12e811708c7d28dd1c773b77c20",
+          "graficas/subperiodos_ic_evolucion.pdf": "05daf72702efd29adbda79118234ee068a40ecb36c5da1154aef402930dc77d8"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_coeficientes",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/subperiodos_coeficientes.png",
+          "graficas/subperiodos_coeficientes.svg",
+          "graficas/subperiodos_coeficientes.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/subperiodos_coeficientes.png": "5a89dff2bc32a0256d524610029ac0538017dd097a2bf73750295fb17021af6b",
+          "graficas/subperiodos_coeficientes.svg": "322dbdd91bbb5e54843b898267d220f1ac3d661bc8626d525bd76acf3063acaf",
+          "graficas/subperiodos_coeficientes.pdf": "3ff0103d5867dfa248206d92a6e73904831e39b80e4616093355ed093b8a20ac"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_significacion",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/subperiodos_significacion.png",
+          "graficas/subperiodos_significacion.svg",
+          "graficas/subperiodos_significacion.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/subperiodos_significacion.png": "0de394043e2ffa17eaeb847da70996e4e505240d546d38f63607f0388b28b5e2",
+          "graficas/subperiodos_significacion.svg": "51ad20e3811e352b39b15f53b3ce4fe7efc3b9bb4d11aece85c4d030ca1d947d",
+          "graficas/subperiodos_significacion.pdf": "a5ee5d6abfc13d37babf526473812a05c863910fed3ef01da269ca8d5d972227"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_r2",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/subperiodos_r2.png",
+          "graficas/subperiodos_r2.svg",
+          "graficas/subperiodos_r2.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/subperiodos_r2.png": "b063f24c9cefadbb985accf66e2efce158e53632781d5b1afc94be4d332eac07",
+          "graficas/subperiodos_r2.svg": "45d60911a2cece5f1fcac53bc13b962c1209f5e56ae8223cd10b1ea83e25f3fc",
+          "graficas/subperiodos_r2.pdf": "25f18396c02655c64e9799af687e0324c5a003a7a8c4c5ac273a547c0ba5d5eb"
+        }
+      },
+      {
+        "resultado_id": "subperiodos_muestras",
+        "modulo": "m06",
+        "funcion_origen": "analizar_subperiodos",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/subperiodos_muestras.png",
+          "graficas/subperiodos_muestras.svg",
+          "graficas/subperiodos_muestras.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/subperiodos_muestras.png": "8343a9e91441398412fa76f0e96d4a8bd503ac56d988b79c9e5f0bad23f160fd",
+          "graficas/subperiodos_muestras.svg": "6bd79fb9ab7943c02bb7ef61b93fc7567ed02704043c26c74e5c9d358a2e0b43",
+          "graficas/subperiodos_muestras.pdf": "4dfc7a100e05c560391cbeb3917f3e3d260ee0075388b27c3bae5322d9ed5514"
+        }
+      },
+      {
+        "resultado_id": "estabilidad_efecto_transiciones_ic",
+        "modulo": "m06",
+        "funcion_origen": "evaluar_estabilidad_temporal_efecto",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/estabilidad_efecto_transiciones_ic.csv",
+          "tablas/estabilidad_efecto_transiciones_ic.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/estabilidad_efecto_transiciones_ic.csv": "c0c317ae43dcf141a8d7b11a76b0310fed8712fbf29239664fc6839eccb5e946",
+          "tablas/estabilidad_efecto_transiciones_ic.pdf": "1614c3dd755a4618be515a68408fa8214d9fd57591706b2deef62719e1459184"
+        }
+      },
+      {
+        "resultado_id": "estabilidad_efecto_indicadores",
+        "modulo": "m06",
+        "funcion_origen": "evaluar_estabilidad_temporal_efecto",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/estabilidad_efecto_indicadores.csv",
+          "metricas/estabilidad_efecto_indicadores.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/estabilidad_efecto_indicadores.csv": "881a723aaad6ab568c721d329172d52dfc6b7b0cafd037aed5e5fc7af3d59f04",
+          "metricas/estabilidad_efecto_indicadores.pdf": "48b474e9b39c2b2da4752bbc8cadd834d17e88d987a306d72299dcd3ea9d2599"
+        }
+      },
+      {
+        "resultado_id": "estabilidad_efecto_transiciones",
+        "modulo": "m06",
+        "funcion_origen": "evaluar_estabilidad_temporal_efecto",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/estabilidad_efecto_transiciones.csv",
+          "tablas/estabilidad_efecto_transiciones.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/estabilidad_efecto_transiciones.csv": "c0c317ae43dcf141a8d7b11a76b0310fed8712fbf29239664fc6839eccb5e946",
+          "tablas/estabilidad_efecto_transiciones.pdf": "7a724d099465dec39df19f98aae018eca138f76e32f36b9c7214914483227a0d"
+        }
+      },
+      {
+        "resultado_id": "estabilidad_efecto_auditoria",
+        "modulo": "m06",
+        "funcion_origen": "evaluar_estabilidad_temporal_efecto",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/estabilidad_efecto_auditoria.csv",
+          "auditorias/estabilidad_efecto_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/estabilidad_efecto_auditoria.csv": "baf3e911dbb3177d92ea1c2e82bd43925be2f4803c967627874823d116858e19",
+          "auditorias/estabilidad_efecto_auditoria.pdf": "f94bd4b63911d8f1ba14f197f9d11fe604bb55decbd433e48d434a98ec4754fb"
+        }
+      },
+      {
+        "resultado_id": "estabilidad_efecto_secuencia_signos_ic",
+        "modulo": "m06",
+        "funcion_origen": "evaluar_estabilidad_temporal_efecto",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/estabilidad_efecto_secuencia_signos_ic.png",
+          "graficas/estabilidad_efecto_secuencia_signos_ic.svg",
+          "graficas/estabilidad_efecto_secuencia_signos_ic.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/estabilidad_efecto_secuencia_signos_ic.png": "5f24543760305c4944691ed085629bb1355700c9b180288920d0549a95634bf5",
+          "graficas/estabilidad_efecto_secuencia_signos_ic.svg": "29da2aa34a591ce73191abf3e45516c7a1400609424ad4aad816e98d3fa33582",
+          "graficas/estabilidad_efecto_secuencia_signos_ic.pdf": "028fed77445901a7fac68c22c214b210c24559c4b78acaaff9d0994a1a276302"
+        }
+      },
+      {
+        "resultado_id": "estabilidad_efecto_secuencia_signos",
+        "modulo": "m06",
+        "funcion_origen": "evaluar_estabilidad_temporal_efecto",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/estabilidad_efecto_secuencia_signos.png",
+          "graficas/estabilidad_efecto_secuencia_signos.svg",
+          "graficas/estabilidad_efecto_secuencia_signos.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/estabilidad_efecto_secuencia_signos.png": "1d9eea39780c0311cf35c62541be0e698baff945cbdfb1c9f82bbfe72d97011a",
+          "graficas/estabilidad_efecto_secuencia_signos.svg": "20019f2e3da8ef8a4279ac6eb757475ad10aeffc3628df9c37e11dad42905288",
+          "graficas/estabilidad_efecto_secuencia_signos.pdf": "b60efdd1e1c42ac0a565ae1802b2b110227569d8dbb488d8bd87da90e9e1bc8d"
+        }
+      },
+      {
+        "resultado_id": "estabilidad_efecto_beta_estandarizada",
+        "modulo": "m06",
+        "funcion_origen": "evaluar_estabilidad_temporal_efecto",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/estabilidad_efecto_beta_estandarizada.png",
+          "graficas/estabilidad_efecto_beta_estandarizada.svg",
+          "graficas/estabilidad_efecto_beta_estandarizada.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/estabilidad_efecto_beta_estandarizada.png": "eb7509f332f52f4cc38aaba3b4f1d0fb9435f00a82bfdc468dc6219515ff3489",
+          "graficas/estabilidad_efecto_beta_estandarizada.svg": "adb8964878be84c1f5186fde302fb77796aa59d80a522c0cc758e54981d146f9",
+          "graficas/estabilidad_efecto_beta_estandarizada.pdf": "c2842a0242853262e929e928f47dfe62c94c471dcd0377970618886df6b3bd59"
+        }
+      },
+      {
+        "resultado_id": "sombras_circulares_configuracion",
+        "modulo": "m06",
+        "funcion_origen": "configurar_sombras_circulares",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/sombras_circulares_configuracion.csv",
+          "tablas/sombras_circulares_configuracion.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/sombras_circulares_configuracion.csv": "c02e72a3fdccbe157b3f510e418280fbe3e2dc1ac08e8182416a9c8f26093cd4",
+          "tablas/sombras_circulares_configuracion.pdf": "d6a4bd4fbe0c4117cbf5056a7f0d96a1bc138a57b8fe02bbd2226cc69a1ac148"
+        }
+      },
+      {
+        "resultado_id": "sombras_circulares_admisibles",
+        "modulo": "m06",
+        "funcion_origen": "configurar_sombras_circulares",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/sombras_circulares_admisibles.csv",
+          "tablas/sombras_circulares_admisibles.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/sombras_circulares_admisibles.csv": "c64872757aeaa3d28e8b732733b4b8fee22d3ac3cca618695ed841ced76b1ef9",
+          "tablas/sombras_circulares_admisibles.pdf": "fb87ef1baa5148e7b247ee2e65926a202c86df52070de6f4fedeb1b3b01a0316"
+        }
+      },
+      {
+        "resultado_id": "sombras_circulares_seleccionadas",
+        "modulo": "m06",
+        "funcion_origen": "configurar_sombras_circulares",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/sombras_circulares_seleccionadas.csv",
+          "tablas/sombras_circulares_seleccionadas.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/sombras_circulares_seleccionadas.csv": "8ec1b12229f9dc385a175716e689788afe4271bb8fedd4e0355c662dafc6eb56",
+          "tablas/sombras_circulares_seleccionadas.pdf": "0ff3db29b5eaeb3619a3cd406fa413438b635529e0c598d27c03784b2379fcc6"
+        }
+      },
+      {
+        "resultado_id": "sombras_circulares_auditoria",
+        "modulo": "m06",
+        "funcion_origen": "configurar_sombras_circulares",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/sombras_circulares_auditoria.csv",
+          "auditorias/sombras_circulares_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/sombras_circulares_auditoria.csv": "22697d0ab0c9c6979a3a539fe469a0dfa180ff78e6a3001b266d3f63564d8023",
+          "auditorias/sombras_circulares_auditoria.pdf": "19a00d3804a21934ccace799d67fa106a4438970bb73385872fcc71bccef2c47"
+        }
+      },
+      {
+        "resultado_id": "contraste_sombras_predictor_real",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contraste_sombras_circulares",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/contraste_sombras_predictor_real.csv",
+          "tablas/contraste_sombras_predictor_real.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/contraste_sombras_predictor_real.csv": "481f173b3559a92eaa1b8bc86579bd9ebdb256ea94eb4ddedf95c798b97ee6df",
+          "tablas/contraste_sombras_predictor_real.pdf": "a22a46e992927ebaeae5af2dfca65ff248fb75e82b5967473cb89307a10e0a8e"
+        }
+      },
+      {
+        "resultado_id": "contraste_sombras_estimaciones",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contraste_sombras_circulares",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/contraste_sombras_estimaciones.csv",
+          "tablas/contraste_sombras_estimaciones.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/contraste_sombras_estimaciones.csv": "7d2334656436db7994b9d1b0b29f72be34727d42fdea4f215743d0005b8ab68d",
+          "tablas/contraste_sombras_estimaciones.pdf": "6b1a7ee3cc129662bf40f92d73933cd060cdd23801d9fdcd580bcc8c4b22e204"
+        }
+      },
+      {
+        "resultado_id": "contraste_sombras_distribucion_nula",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contraste_sombras_circulares",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/contraste_sombras_distribucion_nula.csv",
+          "tablas/contraste_sombras_distribucion_nula.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/contraste_sombras_distribucion_nula.csv": "d8b4e07e87490e7687d69362167f51e4bda610527860d43025e6b6ca311b6b61",
+          "tablas/contraste_sombras_distribucion_nula.pdf": "010fc7cd02a5e848baae91a587d96eaf23ba7d8d481d971a259122244f2ce1cc"
+        }
+      },
+      {
+        "resultado_id": "contraste_sombras_resumen",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contraste_sombras_circulares",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/contraste_sombras_resumen.csv",
+          "tablas/contraste_sombras_resumen.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/contraste_sombras_resumen.csv": "fdce1c5c00dc4d4fdce5f9e188e8f0722a01ae332209c94937d9f68d1490da8c",
+          "tablas/contraste_sombras_resumen.pdf": "88046fb65f2776f1cd22ffe16367039200be59590a574e205981eee902f70984"
+        }
+      },
+      {
+        "resultado_id": "contraste_sombras_auditoria",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contraste_sombras_circulares",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/contraste_sombras_auditoria.csv",
+          "auditorias/contraste_sombras_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/contraste_sombras_auditoria.csv": "672dabe9817a402e727a8995756442de9ea05cb12a99208fde8725b41687fd7d",
+          "auditorias/contraste_sombras_auditoria.pdf": "f4964d786ed76154caabca0f8dbbfa5eff6147ecfb9a9e6965f238b892c34f52"
+        }
+      },
+      {
+        "resultado_id": "contraste_sombras_histograma",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contraste_sombras_circulares",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/contraste_sombras_histograma.png",
+          "graficas/contraste_sombras_histograma.svg",
+          "graficas/contraste_sombras_histograma.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/contraste_sombras_histograma.png": "b31601564ddd4398a3b1333b64698541925db1d3ad08ca77ea42397ce6f3af4d",
+          "graficas/contraste_sombras_histograma.svg": "cf758497a41cabd4e5b344b8f9241c778aeac0e6f82b40984f1e6d5fd97f043f",
+          "graficas/contraste_sombras_histograma.pdf": "5914f5b157a3b101e9f2ba0e9ee61cfc3618e5c6e10c409926b5a0cf214463c1"
+        }
+      },
+      {
+        "resultado_id": "contraste_sombras_acumulada",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contraste_sombras_circulares",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/contraste_sombras_acumulada.png",
+          "graficas/contraste_sombras_acumulada.svg",
+          "graficas/contraste_sombras_acumulada.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/contraste_sombras_acumulada.png": "4f8721126691de36e0a7438d0160c041228f3ac2ed9d97cf5731b770bcc311c2",
+          "graficas/contraste_sombras_acumulada.svg": "ce55fb845c22c9e0919eac0cbb2e2baff2ef7e4d66e19c327fc93a7db73be53a",
+          "graficas/contraste_sombras_acumulada.pdf": "7d4f3fcae7395b5825841164b9257fd64631aa02c61a7613447140bb95220594"
+        }
+      },
+      {
+        "resultado_id": "contraste_sombras_desplazamientos",
+        "modulo": "M06",
+        "funcion_origen": "analizar_contraste_sombras_circulares",
+        "tipo_resultado": "grafica",
+        "archivos": [
+          "graficas/contraste_sombras_desplazamientos.png",
+          "graficas/contraste_sombras_desplazamientos.svg",
+          "graficas/contraste_sombras_desplazamientos.pdf"
+        ],
+        "sha256_archivos": {
+          "graficas/contraste_sombras_desplazamientos.png": "1a90bce2997821785338c3dba0b2150f89c3fd0f677e9da590b9908840803355",
+          "graficas/contraste_sombras_desplazamientos.svg": "16740e466503f63a7717cbea86a66366009dab9f7e61ed297a3712300a5df9fd",
+          "graficas/contraste_sombras_desplazamientos.pdf": "b22a6e9676ec0c03023515f30cc2ec9c238adbbd10b7630d34cdbfdd509632fd"
+        }
+      },
+      {
+        "resultado_id": "ic_spearman_inferencia_hac",
+        "modulo": "M06",
+        "funcion_origen": "analizar_inferencia_ic_spearman",
+        "tipo_resultado": "metrica",
+        "archivos": [
+          "metricas/ic_spearman_inferencia_hac.csv",
+          "metricas/ic_spearman_inferencia_hac.pdf"
+        ],
+        "sha256_archivos": {
+          "metricas/ic_spearman_inferencia_hac.csv": "4fe2481d47587e86f3e7dc15a9d5e462fa22ee272e751ed88e8086118069fee2",
+          "metricas/ic_spearman_inferencia_hac.pdf": "b42612a7c27dd2e3c9cf122212c09c0838f554cb02dbbc5cb34e9b3078ddbbbb"
+        }
+      },
+      {
+        "resultado_id": "ic_spearman_auditoria",
+        "modulo": "M06",
+        "funcion_origen": "analizar_inferencia_ic_spearman",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/ic_spearman_auditoria.csv",
+          "auditorias/ic_spearman_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/ic_spearman_auditoria.csv": "3e496f8d2977a2e4a0c0e39c5682822a09b65acd247695ca640b273cce381112",
+          "auditorias/ic_spearman_auditoria.pdf": "5e21bf51fb7bffafb9bc7fa0625f642a20750c1371d7eea6804268ebc22eb817"
+        }
+      },
+      {
+        "resultado_id": "evaluacion_caracteristica_contrastes",
+        "modulo": "M06",
+        "funcion_origen": "evaluar_caracteristica",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/evaluacion_caracteristica_contrastes.csv",
+          "tablas/evaluacion_caracteristica_contrastes.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/evaluacion_caracteristica_contrastes.csv": "65d7bda9f6d6948c83a17e711a76361161f77087ecd8a30cfe63868437a160b9",
+          "tablas/evaluacion_caracteristica_contrastes.pdf": "50f03e3bb33c564679d491fd33eefd61e02f62ffeb5baed7a9a21d313a1f7a17"
+        }
+      },
+      {
+        "resultado_id": "evaluacion_caracteristica_resultado",
+        "modulo": "M06",
+        "funcion_origen": "evaluar_caracteristica",
+        "tipo_resultado": "tabla",
+        "archivos": [
+          "tablas/evaluacion_caracteristica_resultado.csv",
+          "tablas/evaluacion_caracteristica_resultado.pdf"
+        ],
+        "sha256_archivos": {
+          "tablas/evaluacion_caracteristica_resultado.csv": "e4bc274980245201331c7ceb6e643e3d14f6cc5ca529449eeb5823307ba61876",
+          "tablas/evaluacion_caracteristica_resultado.pdf": "4b58cb6d449836e185f416fc26bff4d5eebe210c8d44f8bd07fe0dc63aeb98d3"
+        }
+      },
+      {
+        "resultado_id": "evaluacion_caracteristica_auditoria",
+        "modulo": "M06",
+        "funcion_origen": "evaluar_caracteristica",
+        "tipo_resultado": "auditoria",
+        "archivos": [
+          "auditorias/evaluacion_caracteristica_auditoria.csv",
+          "auditorias/evaluacion_caracteristica_auditoria.pdf"
+        ],
+        "sha256_archivos": {
+          "auditorias/evaluacion_caracteristica_auditoria.csv": "dea22f7002867478f7061d70f61f2da479d39e94334f416084ee51bcb8532bd2",
+          "auditorias/evaluacion_caracteristica_auditoria.pdf": "4626fc7ebdfc521cc22ad9652267d1040da3c39ad8358edc21a64551e52f32b2"
+        }
+      }
+    ],
+    "registro_y_catalogo_actualizables": true,
+    "requiere_verificacion_final_m06": true
+  }
+}
