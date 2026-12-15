@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Preparación de los datos multivariantes</title>
+<style>
+
+    @page {
+        size: A4;
+        margin: 15mm 20mm;
+    }
+
+    body {
+        font-family: "DejaVu Sans", Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.5;
+        color: #222222;
+        max-width: 170mm;
+        margin: 20px auto;
+    }
+
+    h1 {
+        font-size: 16pt;
+        color: #263B50;
+    }
+
+    h2 {
+        font-size: 13pt;
+        color: #263B50;
+        break-after: avoid;
+    }
+
+    h3 {
+        font-size: 11pt;
+        break-after: avoid;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9pt;
+        margin: 12px 0;
+    }
+
+    th {
+        background: #263B50;
+        color: white;
+        text-align: left;
+    }
+
+    td, th {
+        padding: 6px;
+        border: 1px solid #CCD3DA;
+        overflow-wrap: anywhere;
+    }
+
+    tr:nth-child(even) {
+        background: #F1F4F7;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    figure {
+        break-inside: avoid;
+    }
+
+    @media print {
+        body {
+            margin: 0;
+        }
+    }
+
+</style>
+</head>
+<body>
+<h1>Preparación de los datos multivariantes</h1>
+
+<h2>1. Objetivo</h2>
+
+<p>
+Construir una muestra multivariante homogénea,
+temporalmente alineada y preprocesada de manera causal,
+a partir de las características candidatas procedentes
+del cribado univariante.
+</p>
+
+<h2>2. Delimitación temporal</h2>
+
+<p>
+El periodo común de descubrimiento comprende desde
+el 31/01/1994
+hasta el 24/12/2012,
+con 829
+intervalos comunes.
+</p>
+
+<p>
+La alineación se realiza mediante la coincidencia
+exacta de las fechas de inicio y finalización
+de los intervalos.
+</p>
+
+<h2>3. Calentamiento y preprocesamiento causal</h2>
+
+<p>
+Se establece un calentamiento común de
+252
+sesiones bursátiles del calendario oficial del proyecto.
+Este periodo comprende
+44
+observaciones comunes.
+</p>
+
+<p>
+Las características se someten a winsorización
+y estandarización mediante Z-score expansivo,
+utilizando exclusivamente observaciones anteriores
+al instante evaluado.
+</p>
+
+<p>
+Las pruebas de truncamiento temporal resultan conformes.
+La variable objetivo permanece inalterada.
+</p>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Concepto</th>
+      <th>Resultado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Inicio del calentamiento</td>
+      <td>31/01/1994</td>
+    </tr>
+    <tr>
+      <td>Fin del calentamiento</td>
+      <td>30/01/1995</td>
+    </tr>
+    <tr>
+      <td>Sesiones bursátiles</td>
+      <td>252</td>
+    </tr>
+    <tr>
+      <td>Observaciones comunes iniciales</td>
+      <td>829</td>
+    </tr>
+    <tr>
+      <td>Observaciones de calentamiento</td>
+      <td>44</td>
+    </tr>
+    <tr>
+      <td>Observaciones no evaluables</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Observaciones efectivas</td>
+      <td>785</td>
+    </tr>
+    <tr>
+      <td>Inicio efectivo del análisis</td>
+      <td>06/02/1995</td>
+    </tr>
+    <tr>
+      <td>Fin efectivo del análisis</td>
+      <td>24/12/2012</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. Datasets multivariantes resultantes</h2>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Escenario</th>
+      <th>Características</th>
+      <th>Observaciones</th>
+      <th>Valores predictivos</th>
+      <th>Integridad</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BH 10 %</td>
+      <td>33</td>
+      <td>785</td>
+      <td>25905</td>
+      <td>Conforme</td>
+    </tr>
+    <tr>
+      <td>BH 5 %</td>
+      <td>32</td>
+      <td>785</td>
+      <td>25120</td>
+      <td>Conforme</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+El periodo efectivo de análisis comprende desde
+el 06/02/1995
+hasta el 24/12/2012.
+</p>
+
+<p>
+Se conserva el
+94.69 %
+de las observaciones comunes iniciales.
+</p>
+
+<h2>5. Estadísticos descriptivos</h2>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Característica</th>
+      <th>Media</th>
+      <th>Desv. típica</th>
+      <th>Mínimo</th>
+      <th>Mediana</th>
+      <th>Máximo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BVAR_5_H5</td>
+      <td>0.0558</td>
+      <td>1.0067</td>
+      <td>-1.3446</td>
+      <td>-0.0224</td>
+      <td>1.8868</td>
+    </tr>
+    <tr>
+      <td>BV_5_H5</td>
+      <td>-0.0201</td>
+      <td>0.9664</td>
+      <td>-2.0475</td>
+      <td>0.0053</td>
+      <td>2.1113</td>
+    </tr>
+    <tr>
+      <td>MOM_1_5_H5</td>
+      <td>-0.0373</td>
+      <td>1.1317</td>
+      <td>-3.2683</td>
+      <td>-0.0080</td>
+      <td>2.6722</td>
+    </tr>
+    <tr>
+      <td>RET_1_H5</td>
+      <td>-0.0444</td>
+      <td>1.1393</td>
+      <td>-3.4327</td>
+      <td>-0.0412</td>
+      <td>3.0465</td>
+    </tr>
+    <tr>
+      <td>RET_5_H5</td>
+      <td>-0.0415</td>
+      <td>1.1252</td>
+      <td>-2.9283</td>
+      <td>-0.0137</td>
+      <td>2.9257</td>
+    </tr>
+    <tr>
+      <td>RET_VIX_1_H5</td>
+      <td>-0.0456</td>
+      <td>1.2768</td>
+      <td>-4.9475</td>
+      <td>0.0143</td>
+      <td>3.5291</td>
+    </tr>
+    <tr>
+      <td>RET_VIX_5_H5</td>
+      <td>-0.0381</td>
+      <td>1.2550</td>
+      <td>-4.1541</td>
+      <td>0.0393</td>
+      <td>3.4284</td>
+    </tr>
+    <tr>
+      <td>RSI_14_H5</td>
+      <td>-0.1123</td>
+      <td>1.0155</td>
+      <td>-2.3208</td>
+      <td>-0.0831</td>
+      <td>2.3008</td>
+    </tr>
+    <tr>
+      <td>RSI_7_H5</td>
+      <td>-0.0874</td>
+      <td>1.0116</td>
+      <td>-2.2548</td>
+      <td>-0.0370</td>
+      <td>2.1196</td>
+    </tr>
+    <tr>
+      <td>SMA_DIST_20_H5</td>
+      <td>-0.0538</td>
+      <td>1.1470</td>
+      <td>-3.6384</td>
+      <td>0.0402</td>
+      <td>2.5739</td>
+    </tr>
+    <tr>
+      <td>SMA_DIST_5_H5</td>
+      <td>-0.0449</td>
+      <td>1.1283</td>
+      <td>-4.0573</td>
+      <td>0.0820</td>
+      <td>2.6041</td>
+    </tr>
+    <tr>
+      <td>SMA_DIST_VOL_20_H5</td>
+      <td>-0.0914</td>
+      <td>1.0037</td>
+      <td>-2.4934</td>
+      <td>-0.0930</td>
+      <td>2.2894</td>
+    </tr>
+    <tr>
+      <td>SMA_DIST_VOL_5_H5</td>
+      <td>-0.0635</td>
+      <td>0.9834</td>
+      <td>-2.3641</td>
+      <td>0.0138</td>
+      <td>2.3956</td>
+    </tr>
+    <tr>
+      <td>VIX_CHANGE_1_H5</td>
+      <td>-0.0344</td>
+      <td>1.1423</td>
+      <td>-3.6119</td>
+      <td>-0.0748</td>
+      <td>3.4604</td>
+    </tr>
+    <tr>
+      <td>VIX_CHANGE_5_H5</td>
+      <td>0.0065</td>
+      <td>1.1469</td>
+      <td>-2.9992</td>
+      <td>-0.0173</td>
+      <td>3.4558</td>
+    </tr>
+    <tr>
+      <td>VIX_ZSCORE_20_H5</td>
+      <td>-0.0637</td>
+      <td>1.0020</td>
+      <td>-1.9927</td>
+      <td>-0.1345</td>
+      <td>2.2598</td>
+    </tr>
+    <tr>
+      <td>VIX_ZSCORE_5_H5</td>
+      <td>-0.0475</td>
+      <td>0.9973</td>
+      <td>-1.8925</td>
+      <td>-0.0770</td>
+      <td>1.6623</td>
+    </tr>
+    <tr>
+      <td>VIX_ZSCORE_60_H5</td>
+      <td>-0.1103</td>
+      <td>1.0141</td>
+      <td>-2.0024</td>
+      <td>-0.2848</td>
+      <td>2.5614</td>
+    </tr>
+    <tr>
+      <td>VRP_60_H5</td>
+      <td>0.0896</td>
+      <td>1.2859</td>
+      <td>-3.8828</td>
+      <td>-0.1595</td>
+      <td>4.4165</td>
+    </tr>
+    <tr>
+      <td>VR_20_H5</td>
+      <td>-0.0246</td>
+      <td>0.6950</td>
+      <td>-1.6814</td>
+      <td>-0.1494</td>
+      <td>4.0480</td>
+    </tr>
+    <tr>
+      <td>VR_5_H5</td>
+      <td>-0.0596</td>
+      <td>0.6671</td>
+      <td>-1.7723</td>
+      <td>-0.1689</td>
+      <td>3.2795</td>
+    </tr>
+    <tr>
+      <td>WIKI_BALANCE_1_H5</td>
+      <td>-0.0281</td>
+      <td>1.3184</td>
+      <td>-3.1367</td>
+      <td>0.0244</td>
+      <td>2.3092</td>
+    </tr>
+    <tr>
+      <td>WIKI_BALANCE_20_H5</td>
+      <td>0.0501</td>
+      <td>1.2056</td>
+      <td>-2.9286</td>
+      <td>0.1687</td>
+      <td>2.3711</td>
+    </tr>
+    <tr>
+      <td>WIKI_BALANCE_5_H5</td>
+      <td>0.0193</td>
+      <td>1.2365</td>
+      <td>-2.9920</td>
+      <td>0.0821</td>
+      <td>2.3494</td>
+    </tr>
+    <tr>
+      <td>WIKI_COUNT_WMA_1_H5</td>
+      <td>0.2113</td>
+      <td>1.2983</td>
+      <td>-2.7323</td>
+      <td>0.2210</td>
+      <td>2.5687</td>
+    </tr>
+    <tr>
+      <td>WIKI_COUNT_WMA_20_H5</td>
+      <td>0.8390</td>
+      <td>0.9627</td>
+      <td>-1.9922</td>
+      <td>0.9219</td>
+      <td>2.6883</td>
+    </tr>
+    <tr>
+      <td>WIKI_COUNT_WMA_5_H5</td>
+      <td>0.5034</td>
+      <td>1.1464</td>
+      <td>-2.2319</td>
+      <td>0.5406</td>
+      <td>2.7536</td>
+    </tr>
+    <tr>
+      <td>WIKI_MCCLELLAN_H5</td>
+      <td>-0.0104</td>
+      <td>1.1694</td>
+      <td>-2.6511</td>
+      <td>0.0902</td>
+      <td>2.8227</td>
+    </tr>
+    <tr>
+      <td>WIKI_NHNL_252_H5</td>
+      <td>-0.0039</td>
+      <td>1.1611</td>
+      <td>-3.5349</td>
+      <td>-0.1381</td>
+      <td>2.9112</td>
+    </tr>
+    <tr>
+      <td>WIKI_TRIN_WMA_1_H5</td>
+      <td>0.0633</td>
+      <td>1.0095</td>
+      <td>-1.5755</td>
+      <td>-0.1490</td>
+      <td>5.1967</td>
+    </tr>
+    <tr>
+      <td>WIKI_TRIN_WMA_5_H5</td>
+      <td>0.0564</td>
+      <td>0.9916</td>
+      <td>-1.7577</td>
+      <td>-0.1550</td>
+      <td>4.1188</td>
+    </tr>
+    <tr>
+      <td>WIKI_VALUE_WMA_1_H5</td>
+      <td>-0.0113</td>
+      <td>1.1231</td>
+      <td>-2.2904</td>
+      <td>0.0603</td>
+      <td>1.9745</td>
+    </tr>
+    <tr>
+      <td>WIKI_VALUE_WMA_5_H5</td>
+      <td>0.0770</td>
+      <td>1.0749</td>
+      <td>-2.4313</td>
+      <td>0.0772</td>
+      <td>2.2450</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. Validaciones de integridad</h2>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Criterio</th>
+      <th>Resultado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Integridad dimensional y numérica</td>
+      <td>Conforme</td>
+    </tr>
+    <tr>
+      <td>Alineación temporal de los escenarios</td>
+      <td>Conforme</td>
+    </tr>
+    <tr>
+      <td>Identidad de las variables objetivo</td>
+      <td>Conforme</td>
+    </tr>
+    <tr>
+      <td>Conservación de las características</td>
+      <td>Conforme</td>
+    </tr>
+    <tr>
+      <td>Ausencia de variables constantes</td>
+      <td>Conforme</td>
+    </tr>
+    <tr>
+      <td>Causalidad del preprocesamiento</td>
+      <td>Conforme</td>
+    </tr>
+    <tr>
+      <td>Protección del periodo reservado OOS</td>
+      <td>Conforme</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>7. Conclusiones</h2>
+
+<p>
+Los datasets multivariantes presentan una estructura
+temporal homogénea, valores numéricos finitos y
+conservación íntegra de las características candidatas.
+</p>
+
+<p>
+Ambos escenarios comparten exactamente las mismas
+observaciones temporales y variables objetivo.
+El escenario BH 5 % constituye un subconjunto
+de características del escenario BH 10 %.
+</p>
+
+<p>
+Los datasets quedan preparados para la clasificación
+económica y el análisis descriptivo de redundancia.
+</p>
+
+<p>
+El preprocesamiento deberá adaptarse posteriormente
+a las restricciones de entrenamiento y evaluación
+de cada partición CPCV. No se ha utilizado el periodo
+reservado para la evaluación fuera de muestra.
+</p>
+
+</body>
+</html>

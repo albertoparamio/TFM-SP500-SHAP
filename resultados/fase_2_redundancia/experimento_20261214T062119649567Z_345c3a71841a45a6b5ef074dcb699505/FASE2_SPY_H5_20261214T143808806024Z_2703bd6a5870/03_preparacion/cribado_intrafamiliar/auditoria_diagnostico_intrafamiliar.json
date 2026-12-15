@@ -1,0 +1,479 @@
+{
+    "celda": "03.05",
+    "fecha_utc": "2026-12-14T14:38:24.572765+00:00",
+    "configuracion": {
+        "habilitado": true,
+        "ambito_temporal": "DESCUBRIMIENTO",
+        "escenarios": [
+            "BH_10",
+            "BH_05"
+        ],
+        "metodo_correlacion": "SPEARMAN",
+        "utilizar_correlacion_absoluta": true,
+        "umbral_redundancia_moderada": 0.5,
+        "umbral_redundancia_alta": 0.7,
+        "umbral_redundancia_muy_alta": 0.9,
+        "umbral_operativo_cribado": 0.7,
+        "variable_objetivo": "objetivo_normalizado",
+        "metrica_predictiva": "IC_SPEARMAN",
+        "recuperar_metricas_fase_1": true,
+        "evaluar_muestra_temporal_comun": true,
+        "subperiodos_estabilidad": "ANOS_NATURALES",
+        "minimo_observaciones_subperiodo": 30,
+        "criterios_ordenacion": [
+            "CONSISTENCIA_TEMPORAL_SIGNO_IC",
+            "IC_ABSOLUTO_MUESTRA_COMUN",
+            "COHERENCIA_ESTADISTICA_ECONOMICA",
+            "ROBUSTEZ_BH_05"
+        ],
+        "utilizar_puntuacion_sintetica": false,
+        "evaluar_informacion_predictiva_incremental": true,
+        "validacion_incremental": {
+            "metodo": "WALK_FORWARD",
+            "tipo_ventana": "EXPANSIVA",
+            "proporcion_entrenamiento_inicial": 0.5,
+            "numero_particiones_evaluacion": 5,
+            "minimo_observaciones_evaluacion": 30,
+            "purgar_intervalos_solapados": true,
+            "modelo": "REGRESION_LINEAL",
+            "ajustar_intercepto": true,
+            "metrica": "IC_SPEARMAN",
+            "utilizar_ic_absoluto_evaluacion": false,
+            "seleccionar_referencia_solo_entrenamiento": true,
+            "incremento_ic_minimo_relevante": 0.01,
+            "exigir_mayoria_estricta_incrementos_positivos": true
+        },
+        "imponer_una_caracteristica_por_familia": false,
+        "conservar_parametrizaciones_complementarias": true,
+        "exigir_justificacion_exclusion": true,
+        "reproducir_seleccion_en_cpcv": true,
+        "permitir_exclusion_exclusivamente_por_correlacion": false,
+        "permitir_exclusion_automatica": false,
+        "referencias_bibliograficas": [
+            {
+                "autores": "Dormann et al.",
+                "anio": 2013,
+                "doi": "10.1111/j.1600-0587.2012.07348.x"
+            },
+            {
+                "autores": "Schober et al.",
+                "anio": 2018,
+                "doi": "10.1213/ANE.0000000000002864"
+            },
+            {
+                "autores": "López de Prado",
+                "anio": 2020,
+                "titulo": "Machine Learning for Asset Managers"
+            },
+            {
+                "autores": "Htun et al.",
+                "anio": 2023,
+                "doi": "10.1186/s40854-022-00441-7"
+            }
+        ],
+        "justificacion_umbral": "El umbral operativo de 0.70 se establece como referencia para identificar asociaciones elevadas entre parametrizaciones de una misma familia. Su superación requiere evaluar la redundancia predictiva y la información incremental, sin implicar una exclusión automática.",
+        "justificacion_evaluacion_incremental": "La dependencia estadística entre características no implica necesariamente redundancia predictiva. La comparación temporal de modelos individuales y conjuntos permite evaluar la información incremental aportada por cada parametrización.",
+        "justificacion_incremento_minimo": "Se establece un incremento operativo mínimo de 0.01 en el IC de Spearman, acompañado de incrementos positivos en una mayoría estricta de las particiones de evaluación. Este criterio no constituye un contraste estadístico de equivalencia predictiva.",
+        "umbral_revisado_tras_diagnostico_exploratorio": true,
+        "estado_aprobacion": "APROBADO",
+        "utilizar_objetivo_en_diagnostico": false,
+        "utilizar_objetivo_en_evaluacion_predictiva": true,
+        "utilizar_oos_reservado": false,
+        "recalcular_fase_1": false,
+        "conservar_caracteristicas_descartadas": true,
+        "persistir_correlaciones": true,
+        "persistir_metricas_individuales": true,
+        "persistir_metricas_subperiodos": true,
+        "persistir_particiones_temporales": true,
+        "persistir_predicciones_evaluacion": true,
+        "persistir_comparaciones_incrementales": true,
+        "persistir_tablas": true,
+        "persistir_graficos": true,
+        "seleccion_intrafamiliar": {
+            "escenario_principal": "BH_10",
+            "escenario_sensibilidad": "BH_05",
+            "seleccion_independiente_por_escenario": false,
+            "metodo_universo_sensibilidad": "INTERSECCION_BH_10_DEPURADO_BH_05_ORIGINAL",
+            "permitir_reincorporacion_excluidas": false,
+            "criterio_principal": "IC_PREDICTIVO_INDIVIDUAL_MEDIO_WF",
+            "criterios_ordenacion": [
+                "IC_PREDICTIVO_INDIVIDUAL_MEDIO_WF",
+                "PROPORCION_IC_PREDICTIVO_POSITIVO",
+                "CONSISTENCIA_TEMPORAL_SIGNO_IC",
+                "IC_ABSOLUTO_MUESTRA_COMUN",
+                "ROBUSTEZ_BH_05",
+                "COHERENCIA_ESTADISTICA_ECONOMICA"
+            ],
+            "evaluar_todas_combinaciones_intrafamiliares": true,
+            "conservar_mejor_caracteristica_individual": true,
+            "exigir_redundancia_con_caracteristica_conservada": true,
+            "evaluar_exclusiones_simultaneas": true,
+            "priorizar_parsimonia": true,
+            "reutilizar_particiones_walk_forward": true,
+            "reutilizar_predicciones_disponibles": true,
+            "incremento_ic_minimo_relevante": 0.01,
+            "umbral_redundancia": 0.7,
+            "exclusiones_aprobadas": {
+                "ETF_BREADTH_SMA_10_H5": {
+                    "familia": "ETF_BREADTH_SMA",
+                    "referencia_conservada": "ETF_BREADTH_SMA_5_H5",
+                    "justificacion": "La combinación de 5 y 20 sesiones presenta información predictiva incremental relevante. La incorporación de 10 sesiones deteriora el rendimiento conjunto."
+                },
+                "RSI_14_H5": {
+                    "familia": "RSI",
+                    "referencia_conservada": "RSI_7_H5",
+                    "justificacion": "Redundancia estadística elevada y rendimiento predictivo individual inferior. Ninguna combinación supera el IC individual de RSI_7."
+                },
+                "RSI_21_H5": {
+                    "familia": "RSI",
+                    "referencia_conservada": "RSI_7_H5",
+                    "justificacion": "Redundancia estadística elevada y rendimiento predictivo individual inferior. La exclusión simultánea de RSI_14 y RSI_21 no deteriora el rendimiento predictivo observado."
+                },
+                "VIX_ZSCORE_60_H5": {
+                    "familia": "VIX_ZSCORE",
+                    "referencia_conservada": "VIX_ZSCORE_20_H5",
+                    "justificacion": "Redundancia directa con la parametrización de 20 sesiones, que presenta mayor robustez predictiva individual en la muestra ampliada. Se conserva también la parametrización de 5 sesiones."
+                },
+                "VOL_RATIO_10_60_H5": {
+                    "familia": "VOL_RATIO",
+                    "referencia_conservada": "VOL_RATIO_20_60_H5",
+                    "justificacion": "Redundancia directa con las parametrizaciones conservadas y menor rendimiento predictivo individual. Su incorporación deteriora el rendimiento conjunto."
+                },
+                "VR_5_H5": {
+                    "familia": "VR",
+                    "referencia_conservada": "VR_20_H5",
+                    "justificacion": "Redundancia estadística elevada, rendimiento predictivo individual negativo y deterioro del rendimiento del modelo conjunto."
+                }
+            },
+            "imponer_una_caracteristica_por_familia": false,
+            "permitir_exclusion_automatica": false,
+            "exigir_aprobacion_exclusiones": true,
+            "utilizar_oos_reservado": false,
+            "recalcular_fase_1": false,
+            "reproducir_seleccion_en_cpcv": true,
+            "persistir_modelos_evaluados": true,
+            "persistir_predicciones": true,
+            "persistir_ranking_individual": true,
+            "persistir_propuestas_seleccion": true,
+            "persistir_justificaciones_exclusion": true,
+            "conservar_datasets_originales": true,
+            "estado_aprobacion_metodologica": "APROBADO",
+            "estado_aprobacion_exclusiones": "APROBADO"
+        }
+    },
+    "fecha_inicio_muestra": "1995-02-06 00:00:00",
+    "fecha_fin_muestra": "2012-12-24 00:00:00",
+    "resumen": [
+        {
+            "escenario": "BH_10",
+            "numero_observaciones": 785,
+            "numero_caracteristicas": 33,
+            "numero_familias": 18,
+            "familias_unipersonales": 6,
+            "familias_multiples": 12,
+            "numero_parejas": 18,
+            "parejas_redundancia_muy_alta": 1,
+            "parejas_redundancia_alta": 2,
+            "parejas_redundancia_moderada": 5,
+            "parejas_redundancia_baja": 10,
+            "parejas_no_evaluables": 0,
+            "parejas_candidatas_revision": 3,
+            "porcentaje_parejas_candidatas_revision": 16.666666666666668,
+            "familias_candidatas_revision": 3,
+            "umbral_operativo_cribado": 0.7,
+            "caracteristicas_excluidas": 0
+        },
+        {
+            "escenario": "BH_05",
+            "numero_observaciones": 785,
+            "numero_caracteristicas": 32,
+            "numero_familias": 18,
+            "familias_unipersonales": 7,
+            "familias_multiples": 11,
+            "numero_parejas": 17,
+            "parejas_redundancia_muy_alta": 1,
+            "parejas_redundancia_alta": 2,
+            "parejas_redundancia_moderada": 4,
+            "parejas_redundancia_baja": 10,
+            "parejas_no_evaluables": 0,
+            "parejas_candidatas_revision": 3,
+            "porcentaje_parejas_candidatas_revision": 17.647058823529413,
+            "familias_candidatas_revision": 3,
+            "umbral_operativo_cribado": 0.7,
+            "caracteristicas_excluidas": 0
+        }
+    ],
+    "validaciones": [
+        {
+            "escenario": "BH_10",
+            "validacion": "universo_completo",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "parejas_completas",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "parejas_sin_duplicados",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "correlaciones_evaluables",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "correlaciones_rango_valido",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "correlaciones_absolutas_correctas",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "pertenencia_misma_familia",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "muestra_comun",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "categorias_mutuamente_excluyentes",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "clasificacion_muy_alta_correcta",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "clasificacion_alta_correcta",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "clasificacion_moderada_correcta",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "clasificacion_baja_correcta",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "etiquetas_clasificacion_correctas",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "umbral_operativo_correctamente_aplicado",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "revision_equivalente_alta_o_muy_alta",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "recuentos_por_familia_correctos",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "recuentos_por_escenario_correctos",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "recuento_revision_por_familia_correcto",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "recuento_revision_por_escenario_correcto",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "familias_candidatas_revision_correctas",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_10",
+            "validacion": "sin_exclusiones",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "universo_completo",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "parejas_completas",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "parejas_sin_duplicados",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "correlaciones_evaluables",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "correlaciones_rango_valido",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "correlaciones_absolutas_correctas",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "pertenencia_misma_familia",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "muestra_comun",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "categorias_mutuamente_excluyentes",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "clasificacion_muy_alta_correcta",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "clasificacion_alta_correcta",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "clasificacion_moderada_correcta",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "clasificacion_baja_correcta",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "etiquetas_clasificacion_correctas",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "umbral_operativo_correctamente_aplicado",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "revision_equivalente_alta_o_muy_alta",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "recuentos_por_familia_correctos",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "recuentos_por_escenario_correctos",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "recuento_revision_por_familia_correcto",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "recuento_revision_por_escenario_correcto",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "familias_candidatas_revision_correctas",
+            "resultado": true
+        },
+        {
+            "escenario": "BH_05",
+            "validacion": "sin_exclusiones",
+            "resultado": true
+        }
+    ],
+    "revision_metodologica": {
+        "estado": "APROBADA",
+        "momento_revision": "POSTERIOR_DIAGNOSTICO_EXPLORATORIO_INICIAL",
+        "umbrales_anteriores": {
+            "moderado": 0.8,
+            "alto": 0.9
+        },
+        "umbrales_aprobados": {
+            "moderado": 0.5,
+            "alto": 0.7,
+            "muy_alto": 0.9
+        },
+        "umbral_operativo": 0.7,
+        "justificacion": "El umbral operativo de 0.70 se establece como referencia para identificar asociaciones elevadas entre parametrizaciones de una misma familia. Su superación requiere evaluar la redundancia predictiva y la información incremental, sin implicar una exclusión automática.",
+        "referencias_bibliograficas": [
+            {
+                "autores": "Dormann et al.",
+                "anio": 2013,
+                "doi": "10.1111/j.1600-0587.2012.07348.x"
+            },
+            {
+                "autores": "Schober et al.",
+                "anio": 2018,
+                "doi": "10.1213/ANE.0000000000002864"
+            },
+            {
+                "autores": "López de Prado",
+                "anio": 2020,
+                "titulo": "Machine Learning for Asset Managers"
+            },
+            {
+                "autores": "Htun et al.",
+                "anio": 2023,
+                "doi": "10.1186/s40854-022-00441-7"
+            }
+        ],
+        "requiere_validacion_temporal_posterior": true
+    },
+    "variable_objetivo_utilizada": false,
+    "oos_reservado_utilizado": false,
+    "resultados_fase_1_recalculados": false,
+    "caracteristicas_excluidas": 0,
+    "seleccion_definitiva_realizada": false,
+    "exclusion_automatica_por_correlacion": false,
+    "evaluacion_predictiva_incremental_pendiente": true,
+    "limitaciones": [
+        "La correlación elevada no demuestra ausencia de información predictiva incremental.",
+        "Los umbrales constituyen criterios operativos de diagnóstico y no límites universales del aprendizaje automático financiero.",
+        "El umbral operativo fue revisado después del diagnóstico exploratorio inicial. Su elección debe considerarse parte del proceso de desarrollo metodológico.",
+        "La selección predictiva posterior deberá integrarse en la validación temporal."
+    ]
+}
