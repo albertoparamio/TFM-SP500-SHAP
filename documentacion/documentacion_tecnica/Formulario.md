@@ -249,7 +249,7 @@ N es el número de bloques, k el de bloques de prueba y φ el número de trayect
 Mide la asociación lineal entre una serie y sus propios valores separados por un retardo.
 
 ```math
-\textstyle \rho_k = {\operatorname{Corr}}(Y_t,Y_{t - k})
+\textstyle \rho_k = \mathrm{Corr}(Y_t,Y_{t-k})
 ```
 
 Yₜ es la variable objetivo en t y k el retardo. ρₖ representa la correlación entre Yₜ y Yₜ₋ₖ; su signo indica la dirección de la dependencia serial.
@@ -633,7 +633,7 @@ Compara la asociación observada con una referencia empírica formada mediante d
 ### F.22.1. Construcción del predictor desplazado
 
 ```math
-\textstyle X_t^{(k)} = X_{((t - k - 1){\ {\operatorname{mod}}\ n}) + 1}
+\textstyle X_t^{(k)} = X_{((t-k-1)\bmod n)+1}
 ```
 
 <a id="formula-f22-2"></a>
@@ -1345,7 +1345,7 @@ Transforma las correlaciones de Spearman entre características en una matriz de
 ### F.51.1. Correlación de Spearman entre características
 
 ```math
-\rho_{ij} = {\operatorname{Corr}}\left( \operatorname{rank}(x_i),\operatorname{rank}(x_j) \right)
+\rho_{ij} = \mathrm{Corr}\left(\mathrm{rank}(x_i),\mathrm{rank}(x_j)\right)
 ```
 
 <a id="formula-f51-2"></a>
@@ -1681,7 +1681,7 @@ Bɡ es el conjunto de bloques válidos de la composición g y MDĀɡ,ᵦ su imp
 Define una variable sombra mediante una rotación circular de los valores de una serie dentro de su ámbito temporal admisible.
 
 ```math
-x_i^{\mathrm{sombra}} = x_{(i + k){\ {\operatorname{mod}}\ n}}
+x_i^{\mathrm{sombra}} = x_{(i+k)\bmod n}
 ```
 
 n es la longitud de la serie, k el desplazamiento e i la posición con indexación desde cero. El módulo permite volver al inicio de la serie. La compatibilidad con CPCV requiere respetar la separación temporal y no transferir información entre entrenamiento y prueba.
@@ -2207,7 +2207,7 @@ w_t^{BH} = 1
 ### F.98.2. Posición según momentum temporal
 
 ```math
-w_t^{TSMOM} = {\operatorname{sign}}\left( \frac{P_{t - 1}^{adj}}{P_{t - 253}^{adj}} - 1 \right)
+w_t^{TSMOM} = \mathrm{sign}\left(\frac{P_{t-1}^{adj}}{P_{t-253}^{adj}}-1\right)
 ```
 
 wₜBH = 1 representa una posición larga permanente. La posición TSMOM utiliza el signo del retorno calculado con precios ajustados anteriores a la decisión; los subíndices fijan una ventana de 252 sesiones.
