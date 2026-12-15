@@ -1,3 +1,19 @@
+# Anexo 1. Hipótesis predictivas individuales
+
+## Alcance
+
+El anexo recoge exclusivamente las 80 características predictivas de los datasets originales H5\_MONDAY, con su parametrización efectiva y un horizonte H=5 sesiones bursátiles. Las hipótesis del catálogo se adaptan aquí a este universo; esta adaptación documental no acredita su formulación previa a los experimentos.
+
+## Leyenda y criterios de contraste
+
+Leyenda: +: H0: IC≤0; H1: IC&gt;0. −: H0: IC≥0; H1: IC&lt;0. B: H0: IC=0; H1: IC≠0, bilateral exploratorio. IC=ρs(Xt,yt,H). H se expresa en sesiones bursátiles. Las categorías de calendario requieren un contraste omnibus sin dirección; no se correlacionarán códigos ordinales arbitrarios. Los indicadores constantes no tienen IC definido.
+
+## Carácter exploratorio
+
+Los signos y mecanismos económicos son hipótesis exploratorias, no resultados demostrados. Se conservan las 80 características iniciales, incluidas las que no superaron el análisis univariante; las variables constantes no permiten calcular IC y weekday requiere un contraste entre categorías.
+
+## Tabla 10. Hipótesis de las 80 características predictivas originales
+
 | Característica<br>predictiva | Característica / fuente | N, K / H | Signo | Mecanismo económico propuesto | Trazabilidad |
 | --- | --- | --- | --- | --- | --- |
 | <a name="hipotesis-bvar-10"></a>BVAR\_10 | Proporción de variación bajista<br>Yahoo / SPY, Adj\_close | N=10 <br>H=5 | B | El predominio de variación bajista puede persistir o señalar capitulación. La composición del riesgo pasado no basta para anticipar el signo futuro. | Código en H5\_MONDAY: BVAR\_10. Familia y parámetros: CARACTERÍSTICAS!A14:L14. |
