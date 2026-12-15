@@ -1,0 +1,224 @@
+{
+    "version_esquema": "1.0.0",
+    "fase": 5,
+    "modulo": "09",
+    "celda": "09.02",
+    "id_ejecucion": "FASE5_SPY_H5_20261214T161113194380Z_f87271966aee",
+    "ejecucion_fase4": "FASE4_SPY_H5_20261214T154037507191Z_110ff5cb8e83",
+    "ejecucion_fase2": "FASE2_SPY_H5_20261214T143808806024Z_2703bd6a5870",
+    "instrumento": "SPY",
+    "horizonte_sesiones": 5,
+    "modelo": "COMBINACION_UNIVARIANTE",
+    "huella_walk_forward": "7d2f324c5cdae545eda2d613041edee444ddaa60af72d8501ee7b104f946cffd",
+    "criterios_evaluacion": {
+        "puerta_skill": {
+            "metrica_principal": "IC_SPEARMAN",
+            "agregacion_predicciones": {
+                "metodo": "MEDIA_ARITMETICA",
+                "unidad": "FECHA_DECISION",
+                "una_prediccion_por_observacion": true
+            },
+            "criterio_significacion": {
+                "ic_minimo": 0.0,
+                "exigir_ic_estrictamente_positivo": true,
+                "nivel_significacion": 0.05,
+                "contraste": "SPEARMAN",
+                "observaciones_solapadas": false,
+                "correccion_newey_west": false
+            },
+            "criterio_estabilidad": {
+                "unidad_evaluacion": "BLOQUE_CPCV",
+                "proporcion_minima_bloques_positivos": 0.5,
+                "exigir_mayoria_estricta": true
+            },
+            "criterio_sombras": {
+                "habilitado": true,
+                "metodo": "DESPLAZAMIENTO_CIRCULAR",
+                "desplazamiento_minimo_sesiones": 252,
+                "percentil_referencia": 95,
+                "exigir_superacion_estricta": true,
+                "mismo_tipo_modelo": true,
+                "mismas_particiones_cpcv": true
+            },
+            "criterio_aceptacion": {
+                "exigir_todos_los_criterios": true,
+                "permitir_aceptacion_parcial": false
+            },
+            "ambito": "DESCUBRIMIENTO",
+            "utilizacion_oos_reservado": false
+        },
+        "estabilidad": {
+            "exigir_superacion_puerta_skill": true,
+            "metodo_por_modelo": {
+                "COMBINACION_UNIVARIANTE": "ESTABILIDAD_COEFICIENTES",
+                "OLS": "ESTABILIDAD_COEFICIENTES",
+                "RIDGE": "ESTABILIDAD_COEFICIENTES",
+                "LIGHTGBM": "SHAP"
+            },
+            "estabilidad_coeficientes": {
+                "unidad_evaluacion": "PARTICION_CPCV",
+                "exigir_signo_constante": true,
+                "exigir_cobertura_completa": true
+            },
+            "estabilidad_shap": {
+                "metodo": "TREE_EXPLAINER",
+                "unidad_evaluacion": "BLOQUE_CPCV",
+                "datos_evaluacion": "PRUEBA_EXTERNA",
+                "criterios": {
+                    "signo_constante": true,
+                    "monotonia_constante": true,
+                    "forma_constante": true,
+                    "superioridad_frente_sombras": true
+                },
+                "exigir_todos_los_bloques": true,
+                "exigir_todos_los_criterios": true,
+                "generar_curvas_dependencia": true,
+                "generar_curvas_superpuestas": true
+            },
+            "ambito": "DESCUBRIMIENTO",
+            "utilizacion_oos_reservado": false
+        },
+        "sobreajuste": {
+            "dispersion_cpcv": {
+                "habilitado": true,
+                "unidad_evaluacion": "TRAYECTORIA_CPCV",
+                "metricas": [
+                    "IC_SPEARMAN",
+                    "SHARPE_NETO"
+                ],
+                "estadisticos": [
+                    "MEDIA",
+                    "MEDIANA",
+                    "DESVIACION_ESTANDAR",
+                    "MINIMO",
+                    "MAXIMO",
+                    "PERCENTIL_05",
+                    "PERCENTIL_95"
+                ]
+            },
+            "dsr": {
+                "habilitado": true,
+                "umbral_aceptacion": 0.95,
+                "superacion_estricta": true,
+                "utilizar_sharpe_neto": true,
+                "considerar_asimetria": true,
+                "considerar_curtosis": true,
+                "considerar_multiplicidad_intentos": true,
+                "considerar_dependencia_entre_intentos": true
+            },
+            "pbo": {
+                "habilitado": true,
+                "umbral_aceptacion": 0.2,
+                "inferioridad_estricta": true,
+                "metodo": "CSCV",
+                "metrica_ranking": "SHARPE_NETO",
+                "exigir_comparabilidad_temporal": true
+            },
+            "registro_intentos": {
+                "fases_consideradas": [
+                    2,
+                    3,
+                    4
+                ],
+                "fase_3_omitida": true,
+                "incluir_variantes_fase2": true,
+                "incluir_escalones_modelizacion": true,
+                "incluir_variantes_hiperparametros": true,
+                "incluir_intentos_descartados": true,
+                "excluir_duplicados_tecnicos": true,
+                "conservar_trazabilidad": true
+            },
+            "criterio_aceptacion": {
+                "exigir_superacion_dsr": true,
+                "exigir_superacion_pbo": true,
+                "permitir_aceptacion_parcial": false,
+                "imputar_metricas_no_evaluables": false
+            },
+            "ambito": "DESCUBRIMIENTO",
+            "utilizacion_oos_reservado": false
+        },
+        "ic_minimo": 0.0,
+        "nivel_significacion": 0.05,
+        "umbral_dsr": 0.95,
+        "umbral_pbo": 0.2,
+        "exigir_superacion_conjunta_dsr_pbo": true
+    },
+    "evaluacion_predictiva": {
+        "ic_descubrimiento": 0.12376169085412467,
+        "ic_oos": 0.10199536451748842,
+        "p_valor_oos": 0.12716189999193891,
+        "shrinkage_ic": 0.17587289076626922,
+        "signo_conservado": true,
+        "criterio_superado": false,
+        "robustez_acreditada": false
+    },
+    "evaluacion_economica": {
+        "sharpe_descubrimiento": 1.023716330810456,
+        "sharpe_smart_oos": 0.4342181380151099,
+        "sharpe_dummy_oos": 0.7739762662112583,
+        "shrinkage_sharpe": 0.575841348871178,
+        "rentabilidad_anualizada_smart": 0.034568459933058904,
+        "rentabilidad_anualizada_dummy": 0.09844958941201032,
+        "criterio_parcial_superado": false,
+        "evaluacion_exhaustiva_acreditada": false,
+        "robustez_acreditada": false
+    },
+    "control_sobreajuste": {
+        "dsr_oos": 0.7813364295075099,
+        "umbral_dsr": 0.95,
+        "dsr_superado": false,
+        "pbo_descubrimiento": 0.18571428571428572,
+        "umbral_pbo": 0.2,
+        "pbo_superado": true,
+        "control_conjunto_superado": false,
+        "cobertura_historica_exhaustiva_acreditada": false,
+        "robustez_acreditada": false
+    },
+    "robustez_definitiva_acreditada": false,
+    "dictamen_definitivo": "ROBUSTEZ_NO_ACREDITADA",
+    "resultado_cientifico": "EVIDENCIA_INSUFICIENTE",
+    "ruta_registro_importacion": "/home/aparamio/Proyectos/TFM/resultados/fase_5_validacion/experimento_20261214T062119649567Z_345c3a71841a45a6b5ef074dcb699505/FASE5_SPY_H5_20261214T161113194380Z_f87271966aee/09_conclusiones/importacion/registro_importacion.json",
+    "ruta_evaluacion_conjunta": "/home/aparamio/Proyectos/TFM/resultados/fase_5_validacion/experimento_20261214T062119649567Z_345c3a71841a45a6b5ef074dcb699505/FASE5_SPY_H5_20261214T161113194380Z_f87271966aee/09_conclusiones/dictamen/evaluacion_conjunta.csv",
+    "ruta_dictamen_definitivo": "/home/aparamio/Proyectos/TFM/resultados/fase_5_validacion/experimento_20261214T062119649567Z_345c3a71841a45a6b5ef074dcb699505/FASE5_SPY_H5_20261214T161113194380Z_f87271966aee/09_conclusiones/dictamen/dictamen_definitivo.csv",
+    "ruta_validaciones": "/home/aparamio/Proyectos/TFM/resultados/fase_5_validacion/experimento_20261214T062119649567Z_345c3a71841a45a6b5ef074dcb699505/FASE5_SPY_H5_20261214T161113194380Z_f87271966aee/09_conclusiones/dictamen/validaciones_dictamen.csv",
+    "estado_holdout": {
+        "experimento_id": "experimento_20261214T062119649567Z_345c3a71841a45a6b5ef074dcb699505",
+        "dataset_id": "datasets_20261214T062119649567Z_345c3a71841a45a6b5ef074dcb699505",
+        "huella_configuracion_fase4": "ecf5aa274368ab20529b5565beb795366bdef060c1a6e07d825c2207de33c82d",
+        "estado": "INICIADO",
+        "ejecuciones_consumidas": 1,
+        "id_ejecucion": "FASE5_SPY_H5_20261214T161113194380Z_f87271966aee",
+        "ejecucion_fase4": "FASE4_SPY_H5_20261214T154037507191Z_110ff5cb8e83",
+        "fecha_inicio_utc": "2026-12-14T16:14:49.504188+00:00"
+    },
+    "nuevos_entrenamientos_realizados": false,
+    "nuevas_evaluaciones_holdout_realizadas": false,
+    "configuracion_modificada": false,
+    "validaciones": {
+        "importacion_modulo_09_correcta": true,
+        "integridad_previa_correcta": true,
+        "holdout_conservado": true,
+        "holdout_consumido_una_vez": true,
+        "configuracion_congelada_conservada": true,
+        "ic_evaluable": true,
+        "p_valor_evaluable": true,
+        "significacion_coherente": true,
+        "sharpe_smart_evaluable": true,
+        "sharpe_dummy_evaluable": true,
+        "sharpe_oos_coherente": true,
+        "dsr_evaluable": true,
+        "pbo_evaluable": true,
+        "criterio_dsr_coherente": true,
+        "criterio_pbo_coherente": true,
+        "control_conjunto_coherente": true,
+        "comparacion_economica_mismas_observaciones": true,
+        "comparacion_economica_mismo_inicio": true,
+        "comparacion_economica_mismo_fin": true,
+        "evaluacion_conjunta_disponible": true,
+        "dictamen_coherente": true
+    },
+    "validaciones_superadas": 21,
+    "validaciones_totales": 21,
+    "evaluacion_conjunta_correcta": true,
+    "fecha_utc": "2026-12-14T16:20:36.777916+00:00"
+}
