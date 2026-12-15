@@ -1,0 +1,155 @@
+{
+    "execution": {
+        "started_at": "2026-11-25T10:20:38.531180+00:00",
+        "execution_id": "20261125T102038573329Z_2e82a953"
+    },
+    "chapters": {
+        "m02_data_access": {
+            "feature": {
+                "feature_id": 88,
+                "code": "VIX_ZSCORE_60",
+                "parameters": {
+                    "N": 60
+                },
+                "source_table": "clean.etl_fred_observations",
+                "destination_table": "model.fred_vix_zscore",
+                "destination_column": "vix_zscore_60"
+            },
+            "instrument": {
+                "instrument_id": 504,
+                "ticker": "VIXCLS"
+            },
+            "data_sources": {
+                "feature": {
+                    "records": 9054,
+                    "sha256": "c12f4eb822446667ce7c8113f4d45c63e8c6e380ac0a751af7540213cc42526b",
+                    "first_date": "1990-12-26",
+                    "last_date": "2026-10-21"
+                },
+                "prices": {
+                    "table": "clean.etl_daily_prices",
+                    "records": 8490,
+                    "sha256": "c3920e5f9dcfae36376a5acaa864c7355ae0e0c4326d64c774662a4d0858c3b5",
+                    "first_date": "1993-01-29",
+                    "last_date": "2026-10-21",
+                    "reference_instrument_id": 1
+                },
+                "calendar": {
+                    "table": "control.market_calendar",
+                    "records": 36525,
+                    "sha256": "3b21834909fa3bd5ce99a498222b62ee9737f3817932adc08b95df80fd2ff246",
+                    "first_date": "1927-01-01",
+                    "last_date": "2026-12-31"
+                }
+            },
+            "target_instrument": {
+                "instrument_id": 1,
+                "ticker": "SPY"
+            }
+        },
+        "m03_data_validation": {
+            "m03_1_structure": {
+                "module": "M03.1",
+                "valid": true,
+                "checks": {
+                    "feature": {
+                        "valid": true,
+                        "records": 9054,
+                        "errors": 0
+                    },
+                    "prices": {
+                        "valid": true,
+                        "records": 8490,
+                        "errors": 0
+                    },
+                    "calendar": {
+                        "valid": true,
+                        "records": 36525,
+                        "errors": 0
+                    }
+                },
+                "errors": []
+            },
+            "m03_2_values": {
+                "module": "M03.2",
+                "valid": true,
+                "checks": {
+                    "feature": {
+                        "records": 9054,
+                        "errors": 0,
+                        "nulls": {
+                            "total": 0,
+                            "initial": 0,
+                            "internal": 0,
+                            "final": 0
+                        }
+                    },
+                    "prices": {
+                        "records": 8490,
+                        "errors": 0
+                    },
+                    "calendar": {
+                        "records": 36525,
+                        "errors": 0
+                    }
+                },
+                "errors": []
+            },
+            "m03_3_temporal_coverage": {
+                "module": "M03.3",
+                "valid": false,
+                "checks": {
+                    "feature": {
+                        "records": 9054,
+                        "first_date": "1990-12-26",
+                        "last_date": "2026-10-21",
+                        "expected_sessions": 9020,
+                        "missing_sessions": 0,
+                        "invalid_sessions": 34
+                    },
+                    "prices": {
+                        "records": 8490,
+                        "first_date": "1993-01-29",
+                        "last_date": "2026-10-21",
+                        "expected_sessions": 8490,
+                        "missing_sessions": 0,
+                        "invalid_sessions": 0
+                    }
+                },
+                "alignment": {
+                    "valid": false,
+                    "common_start": "1993-01-29",
+                    "common_end": "2026-10-21",
+                    "only_feature": 34,
+                    "only_prices": 0
+                },
+                "errors": [
+                    {
+                        "dataset": "feature",
+                        "reason": "Observaciones en sesiones CLOSED.",
+                        "count": 34
+                    },
+                    {
+                        "dataset": "alignment",
+                        "reason": "Fechas no coincidentes.",
+                        "only_feature": 34,
+                        "only_prices": 0
+                    }
+                ]
+            },
+            "m03_5_consolidation": {
+                "module": "M03.5",
+                "valid": false,
+                "status": "INVALID",
+                "checks": {
+                    "M03.1": "VALID",
+                    "M03.2": "VALID",
+                    "M03.3": "INVALID",
+                    "M03.4": "NOT_EXECUTED"
+                },
+                "total_errors": 2,
+                "authorized_next_module": null
+            }
+        }
+    }
+}

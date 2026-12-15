@@ -1,0 +1,197 @@
+{
+    "execution": {
+        "started_at": "2026-11-28T03:17:35.836329+00:00",
+        "execution_id": "20261128T031735873123Z_a2efb786"
+    },
+    "chapters": {
+        "m02_data_access": {
+            "feature": {
+                "feature_id": 82,
+                "code": "VIX9D_VIX_RATIO",
+                "parameters": {},
+                "source_table": "clean.etl_daily_prices; clean.etl_fred_observations",
+                "destination_table": "model.yahoo_vix9d_vix_ratio",
+                "destination_column": "vix9d_vix_ratio"
+            },
+            "instrument": {
+                "instrument_id": 25,
+                "ticker": "^VIX9D"
+            },
+            "data_sources": {
+                "feature": {
+                    "records": 3974,
+                    "sha256": "e66a3e2b21e2ced828f3ec916a61167d6dba2e42fdb4b95a2a27a94bab8b4e53",
+                    "first_date": "2011-01-03",
+                    "last_date": "2026-10-21"
+                },
+                "prices": {
+                    "table": "clean.etl_daily_prices",
+                    "records": 8490,
+                    "sha256": "c3920e5f9dcfae36376a5acaa864c7355ae0e0c4326d64c774662a4d0858c3b5",
+                    "first_date": "1993-01-29",
+                    "last_date": "2026-10-21",
+                    "reference_instrument_id": 1
+                },
+                "calendar": {
+                    "table": "control.market_calendar",
+                    "records": 36525,
+                    "sha256": "3b21834909fa3bd5ce99a498222b62ee9737f3817932adc08b95df80fd2ff246",
+                    "first_date": "1927-01-01",
+                    "last_date": "2026-12-31"
+                }
+            },
+            "target_instrument": {
+                "instrument_id": 1,
+                "ticker": "SPY"
+            }
+        },
+        "m03_data_validation": {
+            "m03_1_structure": {
+                "module": "M03.1",
+                "valid": true,
+                "checks": {
+                    "feature": {
+                        "valid": true,
+                        "records": 3974,
+                        "errors": 0
+                    },
+                    "prices": {
+                        "valid": true,
+                        "records": 8490,
+                        "errors": 0
+                    },
+                    "calendar": {
+                        "valid": true,
+                        "records": 36525,
+                        "errors": 0
+                    }
+                },
+                "errors": []
+            },
+            "m03_2_values": {
+                "module": "M03.2",
+                "valid": true,
+                "checks": {
+                    "feature": {
+                        "records": 3974,
+                        "errors": 0,
+                        "nulls": {
+                            "total": 0,
+                            "initial": 0,
+                            "internal": 0,
+                            "final": 0
+                        }
+                    },
+                    "prices": {
+                        "records": 8490,
+                        "errors": 0
+                    },
+                    "calendar": {
+                        "records": 36525,
+                        "errors": 0
+                    }
+                },
+                "errors": []
+            },
+            "m03_3_temporal_coverage": {
+                "module": "M03.3",
+                "valid": true,
+                "checks": {
+                    "feature": {
+                        "records": 3974,
+                        "first_date": "2011-01-03",
+                        "last_date": "2026-10-21",
+                        "expected_sessions": 3974,
+                        "missing_sessions": 0,
+                        "invalid_sessions": 0
+                    },
+                    "prices": {
+                        "records": 8490,
+                        "first_date": "1993-01-29",
+                        "last_date": "2026-10-21",
+                        "expected_sessions": 8490,
+                        "missing_sessions": 0,
+                        "invalid_sessions": 0
+                    }
+                },
+                "alignment": {
+                    "valid": true,
+                    "common_start": "2011-01-03",
+                    "common_end": "2026-10-21",
+                    "only_feature": 0,
+                    "only_prices": 0
+                },
+                "errors": []
+            },
+            "m03_4_instrument_coherence": {
+                "module": "M03.4",
+                "valid": true,
+                "feature_instrument_id": 25,
+                "reference_instrument_id": 1,
+                "same_instrument": false,
+                "common_start": "2011-01-03",
+                "common_end": "2026-10-21",
+                "errors": []
+            },
+            "m03_5_consolidation": {
+                "module": "M03.5",
+                "valid": true,
+                "status": "VALID",
+                "checks": {
+                    "M03.1": "VALID",
+                    "M03.2": "VALID",
+                    "M03.3": "VALID",
+                    "M03.4": "VALID"
+                },
+                "total_errors": 0,
+                "authorized_next_module": "M04"
+            }
+        },
+        "m04_supervised_dataset": {
+            "m04_1_predictor_selection": {
+                "status": "VALID",
+                "feature_id": 82,
+                "feature_code": "VIX9D_VIX_RATIO",
+                "feature_parameters": {},
+                "feature_instrument_id": 25,
+                "predictor_column": "feature_value",
+                "requested_start_date": "2011-01-03",
+                "requested_end_date": "2026-10-16",
+                "input_observations": 3974,
+                "selected_observations": 3971,
+                "excluded_initial_nulls": 0,
+                "excluded_outside_range": 3,
+                "first_date": "2011-01-03",
+                "last_date": "2026-10-16"
+            },
+            "m04_2_daily_dataset": {
+                "status": "VALID",
+                "total_observations": 3971,
+                "first_date": "2011-01-03",
+                "last_date": "2026-10-16",
+                "volatility": {
+                    "status": "VALID",
+                    "method": "EWMA_ZERO_MEAN_SECOND_MOMENT",
+                    "decay": 0.94,
+                    "alpha": 0.06000000000000005,
+                    "initialization": "FIRST_SQUARED_RETURN",
+                    "total_observations": 8489,
+                    "selected_observations": 3971,
+                    "historical_start_date": "1993-02-01"
+                }
+            },
+            "m04_3_interval_dataset": {
+                "status": "VALID",
+                "feature_id": 82,
+                "horizon_h": 5,
+                "interval_count": 794,
+                "first_date": "2011-01-03",
+                "last_date": "2026-10-16",
+                "valid_targets": 794,
+                "invalid_targets": 0,
+                "invalid_data": 0,
+                "csv_path": "results/datasets/SPY_VIX9D_VIX9D_VIX_RATIO_H5_20110103_20261016_20261128T031735873123Z_a2efb786.csv"
+            }
+        }
+    }
+}

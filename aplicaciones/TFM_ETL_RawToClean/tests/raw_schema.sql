@@ -1,0 +1,25 @@
+-- Estructura RAW de prueba; nunca se ejecuta en una base existente.
+CREATE SCHEMA raw;
+CREATE TABLE raw.daily_prices (instrument_id integer,price_date date,open double precision,high double precision,low double precision,close double precision,adjusted_close double precision,volume bigint,dividends double precision,stock_splits double precision,capital_gains double precision,downloaded_at timestamp with time zone);
+CREATE TABLE raw.fred_downloads (download_id bigint,series_id text,content_sha256 text,source_file text,downloaded_at timestamp with time zone,imported_at timestamp with time zone,observation_count integer,metadata jsonb,request jsonb,page_metadata jsonb);
+CREATE TABLE raw.fred_observations (download_id bigint,ordinal integer,observation_date date,value_original text,realtime_start date,realtime_end date,original jsonb);
+CREATE TABLE raw.fred_series (series_id text);
+CREATE TABLE raw.instruments (instrument_id integer,ticker character varying,name text,instrument_type character varying,currency character varying,exchange character varying,timezone character varying,metadata jsonb,created_at timestamp with time zone);
+CREATE TABLE raw.wiki_downloads (download_id text,started_at timestamp with time zone,archive_directory text,complete boolean,row_count bigint);
+CREATE TABLE raw.wiki_pages (download_id text,page_number integer,sha256 text,received_at timestamp with time zone,metadata jsonb);
+CREATE TABLE raw.wiki_prices (download_id text,page_number integer,ordinal integer,ticker text,price_date date,original jsonb);
+ALTER TABLE raw.daily_prices ADD PRIMARY KEY (instrument_id, price_date);
+ALTER TABLE raw.fred_downloads ADD UNIQUE (content_sha256);
+ALTER TABLE raw.fred_downloads ADD PRIMARY KEY (download_id);
+ALTER TABLE raw.fred_observations ADD PRIMARY KEY (download_id, ordinal);
+ALTER TABLE raw.fred_series ADD PRIMARY KEY (series_id);
+ALTER TABLE raw.instruments ADD PRIMARY KEY (instrument_id);
+ALTER TABLE raw.instruments ADD UNIQUE (ticker);
+ALTER TABLE raw.wiki_downloads ADD PRIMARY KEY (download_id);
+ALTER TABLE raw.wiki_pages ADD PRIMARY KEY (download_id, page_number);
+ALTER TABLE raw.wiki_prices ADD PRIMARY KEY (download_id, page_number, ordinal);
+ALTER TABLE raw.daily_prices ADD FOREIGN KEY (instrument_id) REFERENCES raw.instruments(instrument_id);
+ALTER TABLE raw.fred_downloads ADD FOREIGN KEY (series_id) REFERENCES raw.fred_series(series_id);
+ALTER TABLE raw.fred_observations ADD FOREIGN KEY (download_id) REFERENCES raw.fred_downloads(download_id);
+ALTER TABLE raw.wiki_pages ADD FOREIGN KEY (download_id) REFERENCES raw.wiki_downloads(download_id);
+ALTER TABLE raw.wiki_prices ADD FOREIGN KEY (download_id, page_number) REFERENCES raw.wiki_pages(download_id, page_number);

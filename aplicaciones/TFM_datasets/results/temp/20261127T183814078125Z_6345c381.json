@@ -1,0 +1,201 @@
+{
+    "execution": {
+        "started_at": "2026-11-27T18:38:14.036399+00:00",
+        "execution_id": "20261127T183814078125Z_6345c381"
+    },
+    "chapters": {
+        "m02_data_access": {
+            "feature": {
+                "feature_id": 78,
+                "code": "VRP_5",
+                "parameters": {
+                    "N": 5
+                },
+                "source_table": "clean.etl_fred_observations; clean.etl_daily_prices",
+                "destination_table": "model.fredyahoo_variance_risk_premium_aprox",
+                "destination_column": "vrp_5"
+            },
+            "instrument": {
+                "instrument_id": 15,
+                "ticker": "^GSPC"
+            },
+            "data_sources": {
+                "feature": {
+                    "records": 9269,
+                    "sha256": "956590504bfad1b93b838e88ddd912367a2c8af202636e84ce09dfcabcfe8f6b",
+                    "first_date": "1990-01-02",
+                    "last_date": "2026-10-21"
+                },
+                "prices": {
+                    "table": "clean.etl_daily_prices",
+                    "records": 8490,
+                    "sha256": "c3920e5f9dcfae36376a5acaa864c7355ae0e0c4326d64c774662a4d0858c3b5",
+                    "first_date": "1993-01-29",
+                    "last_date": "2026-10-21",
+                    "reference_instrument_id": 1
+                },
+                "calendar": {
+                    "table": "control.market_calendar",
+                    "records": 36525,
+                    "sha256": "3b21834909fa3bd5ce99a498222b62ee9737f3817932adc08b95df80fd2ff246",
+                    "first_date": "1927-01-01",
+                    "last_date": "2026-12-31"
+                }
+            },
+            "target_instrument": {
+                "instrument_id": 1,
+                "ticker": "SPY"
+            }
+        },
+        "m03_data_validation": {
+            "m03_1_structure": {
+                "module": "M03.1",
+                "valid": true,
+                "checks": {
+                    "feature": {
+                        "valid": true,
+                        "records": 9269,
+                        "errors": 0
+                    },
+                    "prices": {
+                        "valid": true,
+                        "records": 8490,
+                        "errors": 0
+                    },
+                    "calendar": {
+                        "valid": true,
+                        "records": 36525,
+                        "errors": 0
+                    }
+                },
+                "errors": []
+            },
+            "m03_2_values": {
+                "module": "M03.2",
+                "valid": true,
+                "checks": {
+                    "feature": {
+                        "records": 9269,
+                        "errors": 0,
+                        "nulls": {
+                            "total": 0,
+                            "initial": 0,
+                            "internal": 0,
+                            "final": 0
+                        }
+                    },
+                    "prices": {
+                        "records": 8490,
+                        "errors": 0
+                    },
+                    "calendar": {
+                        "records": 36525,
+                        "errors": 0
+                    }
+                },
+                "errors": []
+            },
+            "m03_3_temporal_coverage": {
+                "module": "M03.3",
+                "valid": true,
+                "checks": {
+                    "feature": {
+                        "records": 9269,
+                        "first_date": "1990-01-02",
+                        "last_date": "2026-10-21",
+                        "expected_sessions": 9269,
+                        "missing_sessions": 0,
+                        "invalid_sessions": 0
+                    },
+                    "prices": {
+                        "records": 8490,
+                        "first_date": "1993-01-29",
+                        "last_date": "2026-10-21",
+                        "expected_sessions": 8490,
+                        "missing_sessions": 0,
+                        "invalid_sessions": 0
+                    }
+                },
+                "alignment": {
+                    "valid": true,
+                    "common_start": "1993-01-29",
+                    "common_end": "2026-10-21",
+                    "only_feature": 0,
+                    "only_prices": 0
+                },
+                "errors": []
+            },
+            "m03_4_instrument_coherence": {
+                "module": "M03.4",
+                "valid": true,
+                "feature_instrument_id": 15,
+                "reference_instrument_id": 1,
+                "same_instrument": false,
+                "common_start": "1993-01-29",
+                "common_end": "2026-10-21",
+                "errors": []
+            },
+            "m03_5_consolidation": {
+                "module": "M03.5",
+                "valid": true,
+                "status": "VALID",
+                "checks": {
+                    "M03.1": "VALID",
+                    "M03.2": "VALID",
+                    "M03.3": "VALID",
+                    "M03.4": "VALID"
+                },
+                "total_errors": 0,
+                "authorized_next_module": "M04"
+            }
+        },
+        "m04_supervised_dataset": {
+            "m04_1_predictor_selection": {
+                "status": "VALID",
+                "feature_id": 78,
+                "feature_code": "VRP_5",
+                "feature_parameters": {
+                    "N": 5
+                },
+                "feature_instrument_id": 15,
+                "predictor_column": "feature_value",
+                "requested_start_date": "1993-01-29",
+                "requested_end_date": "2026-10-15",
+                "input_observations": 9269,
+                "selected_observations": 8486,
+                "excluded_initial_nulls": 0,
+                "excluded_outside_range": 783,
+                "first_date": "1993-01-29",
+                "last_date": "2026-10-15"
+            },
+            "m04_2_daily_dataset": {
+                "status": "VALID",
+                "total_observations": 8486,
+                "first_date": "1993-01-29",
+                "last_date": "2026-10-15",
+                "volatility": {
+                    "status": "VALID",
+                    "method": "EWMA_ZERO_MEAN_SECOND_MOMENT",
+                    "decay": 0.94,
+                    "alpha": 0.06000000000000005,
+                    "initialization": "FIRST_SQUARED_RETURN",
+                    "total_observations": 8489,
+                    "selected_observations": 8486,
+                    "historical_start_date": "1993-02-01"
+                }
+            },
+            "m04_3_interval_dataset": {
+                "status": "VALID",
+                "feature_id": 78,
+                "horizon_h": 5,
+                "interval_count": 1697,
+                "first_date": "1993-01-29",
+                "last_date": "2026-10-15",
+                "valid_targets": 1696,
+                "invalid_targets": 1,
+                "invalid_data": 1,
+                "csv_path": "results/datasets/SPY_GSPC_VRP_5_H5_19930129_20261015_20261127T183814078125Z_6345c381.csv"
+            }
+        }
+    }
+}
