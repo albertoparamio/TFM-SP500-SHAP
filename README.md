@@ -71,7 +71,30 @@ de resultados experimentales.
 
 Repositorio académico privado.
 
-Memoria del TFM en proceso de finalización.
+Memoria definitiva del TFM disponible en [formato PDF](documentacion/memoria/261215_TFM_Memoria_Alberto_Paramio_Galisteo_M3_.pdf).
 
-La licencia y las condiciones de redistribución de los datos de
-terceros están pendientes de determinación.
+Las licencias del contenido original se especifican en el apartado siguiente.
+Los derechos de redistribución de datos de terceros están pendientes de verificación.
+
+## Licencias
+
+Copyright © 2026 Alberto Paramio Galisteo.
+
+El contenido original de este repositorio se distribuye
+con arreglo al siguiente régimen de licencias:
+
+- **Código fuente:** licencia [MIT](LICENSE), aplicable al
+  código original de las aplicaciones Python, scripts SQL
+  y celdas de código de los notebooks.
+- **Producción científica y documental:** licencia
+  [Creative Commons Reconocimiento-NoComercial 4.0 Internacional
+  (CC BY-NC 4.0)](LICENSE-DOCUMENTATION), aplicable a la memoria,
+  documentación técnica, anexos, contenido narrativo de los
+  notebooks y resultados originales de investigación, en la
+  medida en que sean objeto de derechos de autor.
+- **Datos y materiales de terceros:** excluidos de las
+  licencias anteriores y sujetos a las condiciones de sus
+  respectivos titulares. Véase [LICENSE-DATA.md](LICENSE-DATA.md).
+
+Las licencias se aplican exclusivamente a los contenidos
+sobre los que el autor posee los derechos correspondientes.
