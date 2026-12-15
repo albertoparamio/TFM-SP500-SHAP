@@ -45,6 +45,8 @@ estabilidad SHAP y la validación temporal fuera de muestra.
 | TFM_05 | Validación fuera de muestra (OOS). |
 | TFM_06 | Generación de entregables. |
 
+Las [impresiones HTML sin código de entrada](notebooks/html/README.md) permiten consultar los textos y resultados guardados tras descargarlas y abrirlas en un navegador. El índice documenta la ejecución individual de TFM_01 y la procedencia de los demás notebooks.
+
 ## Entorno tecnológico
 
 - Ubuntu 24.04 LTS.
