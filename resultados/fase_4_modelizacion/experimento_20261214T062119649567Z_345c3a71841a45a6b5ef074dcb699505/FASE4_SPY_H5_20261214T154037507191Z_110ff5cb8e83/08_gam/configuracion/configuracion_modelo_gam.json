@@ -1,0 +1,67 @@
+{
+    "modelo": "GAM",
+    "implementacion": "pygam.LinearGAM",
+    "caracter": "EXPLORATORIO",
+    "distribucion": "NORMAL",
+    "funcion_enlace": "IDENTIDAD",
+    "parametros_fijos": {
+        "spline_order": 3,
+        "fit_intercept": true,
+        "max_iter": 1000,
+        "tol": 0.0001
+    },
+    "espacio_hiperparametros": {
+        "n_splines": [
+            5,
+            10,
+            15
+        ],
+        "lam": [
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+        ]
+    },
+    "penalizacion_comun_compuestos": true,
+    "incorporar_interacciones": false,
+    "numero_predictores": 4,
+    "optimizacion": {
+        "metrica_seleccion": "IC_SPEARMAN",
+        "maximizar_metrica": true,
+        "validacion_interna": {
+            "numero_particiones": 5,
+            "tipo": "VENTANA_EXPANSIVA",
+            "purga_sesiones": 5,
+            "embargo_sesiones": 60,
+            "ajuste_exclusivo_entrenamiento": true
+        },
+        "criterio_desempate": [
+            "MENOR_NUMERO_SPLINES",
+            "MAYOR_PENALIZACION"
+        ]
+    },
+    "reoptimizar_por_particion_cpcv": true,
+    "reutilizar_particiones_cpcv": true,
+    "reutilizar_validacion_interna": true,
+    "utilizar_objetivo_prueba_externa": false,
+    "utilizacion_oos_reservado": false,
+    "entorno_ejecucion": {
+        "nombre": "tfm_gam_env",
+        "interprete": "tfm_gam_env/bin/python",
+        "base_ruta_interprete": "DIRECTORIO_ENTORNOS_PYTHON",
+        "versiones": {
+            "python": "3.12.7",
+            "pygam": "0.12.0",
+            "scipy": "1.16.3",
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "scikit-learn": "1.9.1",
+            "joblib": "1.6.0"
+        }
+    }
+}

@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>FASE 4 — Modelización conjunta</title>
+<style>
+@page {
+    size: A4;
+    margin: 10mm;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    color: #263746;
+    max-width: 190mm;
+    margin: 10px auto;
+}
+
+h1 {
+    font-size: 17px;
+    margin: 0 0 3px 0;
+    color: #24465C;
+}
+
+h2 {
+    font-size: 11px;
+    margin: 8px 0 3px 0;
+    color: #24465C;
+}
+
+p {
+    margin: 4px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+    page-break-inside: avoid;
+}
+
+th, td {
+    border: 1px solid #D4DDE3;
+    padding: 2px 5px;
+    text-align: left;
+}
+
+th {
+    background: #24465C;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background: #F1F5F7;
+}
+
+.nota {
+    font-size: 8px;
+    margin-top: 7px;
+}
+
+.identificador {
+    font-size: 7px;
+    color: #64748B;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+
+<h1>FASE 4 — Modelización conjunta</h1>
+<p>SPY · Horizonte de 5 sesiones · Descubrimiento</p>
+<h2>1. Configuración experimental</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Concepto</th>
+      <th>Resultado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Periodo efectivo</td>
+      <td>1995-02-06 / 2012-12-24</td>
+    </tr>
+    <tr>
+      <td>Observaciones</td>
+      <td>785</td>
+    </tr>
+    <tr>
+      <td>Validación CPCV</td>
+      <td>8 bloques · 28 particiones · 7 trayectorias</td>
+    </tr>
+    <tr>
+      <td>Entradas</td>
+      <td>4 compuestos · 8 características</td>
+    </tr>
+    <tr>
+      <td>Modelo seleccionado</td>
+      <td>Combinación univariante equiponderada</td>
+    </tr>
+  </tbody>
+</table><h2>2. Comparación de modelos</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Modelo</th>
+      <th>IC</th>
+      <th>Pearson</th>
+      <th>RMSE</th>
+      <th>MAE</th>
+      <th>R² OOS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>HUBER</td>
+      <td>0.1239</td>
+      <td>0.1085</td>
+      <td>1.0523</td>
+      <td>0.8132</td>
+      <td>0.0123</td>
+    </tr>
+    <tr>
+      <td>Combinación univariante</td>
+      <td>0.1238</td>
+      <td>0.1125</td>
+      <td>1.0499</td>
+      <td>0.8120</td>
+      <td>0.0168</td>
+    </tr>
+    <tr>
+      <td>OLS</td>
+      <td>0.1142</td>
+      <td>0.1041</td>
+      <td>1.0525</td>
+      <td>0.8149</td>
+      <td>0.0120</td>
+    </tr>
+    <tr>
+      <td>RIDGE</td>
+      <td>0.0958</td>
+      <td>0.0590</td>
+      <td>1.0548</td>
+      <td>0.8141</td>
+      <td>0.0076</td>
+    </tr>
+    <tr>
+      <td>GAM</td>
+      <td>0.0940</td>
+      <td>0.0735</td>
+      <td>1.0595</td>
+      <td>0.8204</td>
+      <td>-0.0013</td>
+    </tr>
+    <tr>
+      <td>LightGBM</td>
+      <td>0.0274</td>
+      <td>0.0347</td>
+      <td>1.0590</td>
+      <td>0.8177</td>
+      <td>-0.0002</td>
+    </tr>
+  </tbody>
+</table><h2>3. Capacidad predictiva y estabilidad</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Indicador</th>
+      <th>Resultado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>IC global</td>
+      <td>0.1238</td>
+    </tr>
+    <tr>
+      <td>p-valor nominal</td>
+      <td>0.000510</td>
+    </tr>
+    <tr>
+      <td>Bloques con IC positivo</td>
+      <td>8/8</td>
+    </tr>
+    <tr>
+      <td>Contraste frente a sombras</td>
+      <td>SUPERADO</td>
+    </tr>
+    <tr>
+      <td>Puerta de skill</td>
+      <td>SUPERADA</td>
+    </tr>
+    <tr>
+      <td>Estabilidad SHAP</td>
+      <td>EVIDENCIA FAVORABLE</td>
+    </tr>
+  </tbody>
+</table><h2>4. Evaluación económica</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Indicador</th>
+      <th>Resultado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Rentabilidad neta anualizada</td>
+      <td>14.38%</td>
+    </tr>
+    <tr>
+      <td>Sharpe neto</td>
+      <td>1.0237</td>
+    </tr>
+    <tr>
+      <td>Máximo drawdown</td>
+      <td>-20.46%</td>
+    </tr>
+    <tr>
+      <td>Comparación frente a Buy &amp; Hold</td>
+      <td>FAVORABLE</td>
+    </tr>
+    <tr>
+      <td>Comparación frente a TSMOM</td>
+      <td>FAVORABLE</td>
+    </tr>
+  </tbody>
+</table><h2>5. Control del sobreajuste</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Indicador</th>
+      <th>Resultado</th>
+      <th>Umbral</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DSR ajustado por dependencia</td>
+      <td>1.0000</td>
+      <td>&gt; 0,95</td>
+      <td>SUPERADO</td>
+    </tr>
+    <tr>
+      <td>DSR variantes externas</td>
+      <td>0.9993</td>
+      <td>&gt; 0,95</td>
+      <td>SUPERADO</td>
+    </tr>
+    <tr>
+      <td>DSR sensibilidad histórica</td>
+      <td>0.9857</td>
+      <td>&gt; 0,95</td>
+      <td>SUPERADO</td>
+    </tr>
+    <tr>
+      <td>PBO global</td>
+      <td>18.57%</td>
+      <td>&lt; 20 %</td>
+      <td>SUPERADO</td>
+    </tr>
+  </tbody>
+</table><h2>6. Cierre y continuidad</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Concepto</th>
+      <th>Resultado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cierre técnico</td>
+      <td>ACEPTADO</td>
+    </tr>
+    <tr>
+      <td>Control conjunto del sobreajuste</td>
+      <td>SUPERADO_CON_LIMITACIONES</td>
+    </tr>
+    <tr>
+      <td>Robustez definitiva</td>
+      <td>NO ACREDITADA</td>
+    </tr>
+    <tr>
+      <td>Estado de la Fase 4</td>
+      <td>ACEPTADO_CON_LIMITACIONES</td>
+    </tr>
+    <tr>
+      <td>Continuidad hacia Fase 5</td>
+      <td>EXPLORATORIA</td>
+    </tr>
+    <tr>
+      <td>Protocolo OOS</td>
+      <td>Walk-forward anual expansivo</td>
+    </tr>
+    <tr>
+      <td>Regla de inversión</td>
+      <td>Percentil histórico causal</td>
+    </tr>
+    <tr>
+      <td>Costes de transacción</td>
+      <td>2 pb por unidad de rotación</td>
+    </tr>
+    <tr>
+      <td>OOS reservado</td>
+      <td>PRESERVADO</td>
+    </tr>
+  </tbody>
+</table>
+<p class="nota">La evidencia predictiva y económica es favorable, pero el incumplimiento del PBO y la cobertura histórica parcial del registro de intentos impiden acreditar la robustez definitiva. El modelo queda congelado para una única validación independiente.</p>
+
+<p class="identificador">
+Ejecución: FASE4_SPY_H5_20261214T154037507191Z_110ff5cb8e83
+</p>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+    "ambito_temporal": "DESCUBRIMIENTO",
+    "metrica_principal": "IC_SPEARMAN",
+    "unidad_comparacion": "BLOQUE_CPCV_ORIGINAL",
+    "numero_bloques": 8,
+    "numero_minimo_victorias": 5,
+    "criterios_promocion": {
+        "metrica_principal": "IC_SPEARMAN",
+        "unidad_comparacion": "BLOQUE_CPCV",
+        "proporcion_minima_victorias": 0.5,
+        "exigir_mayoria_estricta": true,
+        "contraste": "T_TEST_EMPAREJADO",
+        "nivel_significacion": 0.05,
+        "exigir_mejora_media": true,
+        "detener_escalada_si_no_mejora": true
+    },
+    "contraste_estadistico": {
+        "metodo": "T_TEST_EMPAREJADO",
+        "alternativa": "TWO_SIDED",
+        "nivel_significacion": 0.05,
+        "diferencia": "IC_CANDIDATO_MENOS_IC_REFERENCIA",
+        "exigir_mejora_media_positiva": true,
+        "tratamiento_empates": "NO_VICTORIA",
+        "exigir_bloques_completos": true,
+        "imputar_ic_no_evaluable": false
+    },
+    "escalera_original": [
+        "COMBINACION_UNIVARIANTE",
+        "OLS",
+        "RIDGE",
+        "LIGHTGBM"
+    ],
+    "modelos_exploratorios": [
+        "GAM",
+        "HUBER"
+    ],
+    "modelos_evaluados": [
+        "COMBINACION_UNIVARIANTE",
+        "OLS",
+        "RIDGE",
+        "LIGHTGBM",
+        "GAM",
+        "HUBER"
+    ],
+    "procedimiento_escalera": {
+        "tipo": "SECUENCIAL",
+        "detener_ante_promocion_fallida": true,
+        "permitir_salto_escalones": false,
+        "registrar_todos_los_contrastes": true
+    },
+    "procedimiento_exploratorio": {
+        "comparar_con_ganador_escalera": true,
+        "aplicar_mismos_criterios_promocion": true,
+        "incorporacion_automatica_escalera": false,
+        "caracter": "EXPLORATORIO"
+    },
+    "control_sobreajuste": {
+        "registrar_todos_los_modelos": true,
+        "registrar_hiperparametros_evaluados": true,
+        "incluir_intentos_descartados": true,
+        "incluir_en_dsr": true,
+        "incluir_intentos_comparables_en_pbo": true
+    },
+    "limitaciones_metodologicas": [
+        "Numero reducido de bloques originales.",
+        "Dependencia entre evaluaciones CPCV por solapamiento de conjuntos de entrenamiento.",
+        "Reutilizacion de las particiones CPCV empleadas durante la seleccion de compuestos.",
+        "Los contrastes no constituyen una validacion independiente posterior a la seleccion.",
+        "GAM y Huber incorporados tras evaluar la escalera original."
+    ],
+    "seleccion_condicionada_puerta_skill": true,
+    "nuevos_entrenamientos": false,
+    "modificacion_resultados_anteriores": false,
+    "utilizacion_oos_reservado": false
+}
