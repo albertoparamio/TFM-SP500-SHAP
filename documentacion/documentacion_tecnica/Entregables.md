@@ -2,6 +2,42 @@
 
 # Anexo 5. Entregables
 
+<a id="indice-entregables"></a>
+
+## Índice
+
+- [E01 — Resultados del cribado univariante](#user-content-e01-resultados-del-cribado-univariante)
+- [E02 — Catálogo definitivo de características](#user-content-e02-catalogo-definitivo-de-caracteristicas)
+- [E03 — Agrupaciones e indicadores compuestos](#user-content-e03-agrupaciones-e-indicadores-compuestos)
+  - [E03.01 — Composición de agrupaciones](#user-content-e03-01-composicion-de-agrupaciones)
+  - [E03.02 — Comparación predictiva agregada](#user-content-e03-02-comparacion-predictiva-agregada)
+  - [E03.03 — MDA, sombras y selección](#user-content-e03-03-mda-sombras-y-seleccion)
+  - [E03.04 — Comparación individual de compuestos](#user-content-e03-04-comparacion-individual-de-compuestos)
+- [E04 — Evaluación y selección de modelos](#user-content-e04-evaluacion-y-seleccion-de-modelos)
+  - [E04.01 — Resultados predictivos](#user-content-e04-01-resultados-predictivos)
+  - [E04.02 — IC por bloque](#user-content-e04-02-ic-por-bloque)
+  - [E04.03 — Contrastes de la escalera](#user-content-e04-03-contrastes-de-la-escalera)
+  - [E04.04 — Puerta de skill](#user-content-e04-04-puerta-de-skill)
+  - [E04.05 — Contraste frente a sombras](#user-content-e04-05-contraste-frente-a-sombras)
+- [E05 — Análisis de estabilidad SHAP](#user-content-e05-analisis-de-estabilidad-shap)
+  - [E05.01 — Curvas de dependencia por bloque](#user-content-e05-01-curvas-de-dependencia-por-bloque)
+  - [E05.02 — Estabilidad de pendientes](#user-content-e05-02-estabilidad-de-pendientes)
+  - [E05.03 — Dispersión funcional](#user-content-e05-03-dispersion-funcional)
+  - [E05.04 — Curvas SHAP de sombras](#user-content-e05-04-curvas-shap-de-sombras)
+  - [E05.05 — Contraste de estabilidad frente a sombras](#user-content-e05-05-contraste-de-estabilidad-frente-a-sombras)
+  - [E05.06 — Evaluación final SHAP](#user-content-e05-06-evaluacion-final-shap)
+- [E06 — Evaluación económica fuera de muestra](#user-content-e06-evaluacion-economica-fuera-de-muestra)
+  - [E06.01 — Comparación de estrategias OOS](#user-content-e06-01-comparacion-de-estrategias-oos)
+  - [E06.02 — Comparación económica temporal](#user-content-e06-02-comparacion-economica-temporal)
+  - [E06.03 — Serie económica OOS](#user-content-e06-03-serie-economica-oos)
+- [E07 — Deflated Sharpe Ratio](#user-content-e07-deflated-sharpe-ratio)
+  - [E07.01 — DSR en descubrimiento](#user-content-e07-01-dsr-en-descubrimiento)
+  - [E07.02 — DSR en descubrimiento y OOS](#user-content-e07-02-dsr-en-descubrimiento-y-oos)
+- [E08 — Resultado PBO](#user-content-e08-resultado-pbo)
+- [E09 — Validación fuera de muestra](#user-content-e09-validacion-fuera-de-muestra)
+  - [E09.01 — Protocolo de validación](#user-content-e09-01-protocolo-de-validacion)
+  - [E09.02 — Resultados predictivos OOS](#user-content-e09-02-resultados-predictivos-oos)
+
 <a id="e01-resultados-del-cribado-univariante"></a>
 
 ## E01 — Resultados del cribado univariante
@@ -43,6 +79,8 @@ Integra la capacidad predictiva individual, la inferencia estadística, la multi
 Los valores ausentes corresponden a resultados no disponibles o no evaluados; no equivalen a resultados negativos.
 
 Se observan valores ausentes en 6 campos. No deben interpretarse automáticamente como cero o falso.
+
+[Volver al índice](#user-content-indice-entregables)
 
 <a id="e02-catalogo-definitivo-de-caracteristicas"></a>
 
@@ -107,6 +145,8 @@ Integra la trayectoria de cada característica desde el cribado hasta la composi
 La evidencia OOS de los compuestos no acredita individualmente sus integrantes. Los campos ausentes no se imputan.
 
 Se observan valores ausentes en 26 campos. No deben interpretarse automáticamente como cero o falso.
+
+[Volver al índice](#user-content-indice-entregables)
 
 <a id="e03-agrupaciones-e-indicadores-compuestos"></a>
 
@@ -273,6 +313,8 @@ Conserva el detalle de las comparaciones que sustentan el resumen agregado. Perm
 **Particularidades**
 
 La selección del mejor integrante se realiza exclusivamente en entrenamiento; el OOS reservado no interviene.
+
+[Volver al índice](#user-content-indice-entregables)
 
 <a id="e04-evaluacion-y-seleccion-de-modelos"></a>
 
@@ -454,6 +496,8 @@ Dos modalidades de contraste.
 | Margen sobre P95 | Real | Adimensional | Diferencia entre IC candidato y P95. |
 | Sombras iguales o superiores | Entero | Recuento / índice | Número de sombras con IC igual o superior. |
 | Criterio superado | Booleano | True/False | Indicador de superación del criterio. |
+
+[Volver al índice](#user-content-indice-entregables)
 
 <a id="e05-analisis-de-estabilidad-shap"></a>
 
@@ -676,6 +720,8 @@ Cuatro compuestos evaluados.
 
 La estabilidad explicativa de una combinación lineal no acredita por sí sola robustez predictiva.
 
+[Volver al índice](#user-content-indice-entregables)
+
 <a id="e06-evaluacion-economica-fuera-de-muestra"></a>
 
 ## E06 — Evaluación económica fuera de muestra
@@ -796,6 +842,8 @@ Recoge predicciones, posiciones, retornos, costes y patrimonio de las estrategia
 | patrimonio_dummy | Real | Capital normalizado | Patrimonio de DUMMY. |
 | ratio_patrimonial_smart_dummy | Real | Adimensional | Cociente de patrimonios SMART y DUMMY. |
 
+[Volver al índice](#user-content-indice-entregables)
+
 <a id="e07-deflated-sharpe-ratio"></a>
 
 ## E07 — Deflated Sharpe Ratio
@@ -871,6 +919,8 @@ Tres escenarios comparables de multiplicidad.
 | variacion_dsr | Real | Adimensional | Diferencia entre DSR OOS y descubrimiento. |
 | umbral | Real | [0, 1] | Umbral de aceptación. |
 
+[Volver al índice](#user-content-indice-entregables)
+
 <a id="e08-resultado-pbo"></a>
 
 ## E08 — Resultado PBO
@@ -910,6 +960,8 @@ Un resumen agregado de seis estrategias, ocho bloques y 70 combinaciones.
 **Particularidades**
 
 La evaluación se limita a las estrategias comparables; no representa todos los intentos registrados.
+
+[Volver al índice](#user-content-indice-entregables)
 
 <a id="e09-validacion-fuera-de-muestra"></a>
 
@@ -983,3 +1035,6 @@ Cinco unidades: cuatro compuestos y el modelo final.
 **Particularidades**
 
 Los p-valores son nominales. Las unidades pueden presentar coberturas temporales distintas.
+
+[Volver al índice](#user-content-indice-entregables)
+
