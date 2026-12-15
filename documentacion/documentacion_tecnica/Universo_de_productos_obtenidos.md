@@ -20,7 +20,7 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 
 - TFM_ETL_RawToClean
 
-- motor_tfm
+- TFM_datasets
 
 <a id="base-de-datos-y-componentes"></a>
 
@@ -86,15 +86,11 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 
 ### Colecciones y conjuntos generales
 
-- ORIGINALES
-
-- H5
-
-- H5_MONDAY
-
-- TODOS_H5_MONDAY
+- Colección definitiva de 80 datasets experimentales H5_MONDAY
 
 - SPY_H5_caracteristicas
+
+- SPY_H5_caracteristicas_mini
 
 - NYSE_calendar
 
@@ -150,7 +146,7 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 
 - SPY_GSPC_VRP_60_H5
 
-- SPY_GSPC_WEEKDAY_1_H5
+- SPY_GSPC_WEEKDAY_H5
 
 - SPY_GSPC_WIKI_BALANCE_1_H5
 
@@ -272,19 +268,23 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 
 ## Notebooks de análisis y automatización
 
-- TFM_00_Maestro_Analisis_Predictivo_univariante
+- TFM_00_Bulk_Analisis_Predictivo_Univariante
 
-- TFM_01_Bulk_Analisis_Predictivo_Univariante
+- TFM_01_Analisis_Predictivo_Univariante
 
 - TFM_02_Explotacion_Resultados_Univariantes
 
-- TFM_03_FASE2_redundancia
+- TFM_03_Reduccion_Redundancia_Indicadores_Compuestos
 
-- TFM_04_FASE4_modelizacion
+- TFM_04_FASE4_Modelizacion_Multivariante_Estabilidad_SHAP
 
-- TFM_05_FASE5_validacion
+- TFM_05_FASE5_validacion_OOS
 
 - TFM_06_FASE6_Entregables
+
+- Versiones HTML de los siete notebooks de análisis y automatización
+
+- Documento de acceso a las versiones HTML
 
 <a id="productos-del-procesamiento-masivo"></a>
 
@@ -516,6 +516,16 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 
 - Matrices de enlace jerárquico
 
+- Distancias y distorsión cofenéticas
+
+- Coordenadas MDS, distorsión de distancias y evaluación de fidelidad
+
+- Sensibilidad a los métodos de enlace jerárquico
+
+- Sensibilidad a los niveles BH
+
+- Sensibilidad a la longitud de los bloques
+
 - Asignaciones de clusters
 
 - Evaluación de siluetas
@@ -588,6 +598,8 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 
 - Resultados de Clustered MDA
 
+- Predicciones perturbadas Clustered MDA
+
 - Estabilidad temporal de la importancia
 
 - Informe académico M11
@@ -651,6 +663,12 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 - Modelos Huber
 
 - Resultados de optimización de hiperparámetros
+
+- Espacios de hiperparámetros
+
+- Frecuencias de selección de hiperparámetros
+
+- Diccionario de hiperparámetros
 
 - Registros de entrenamiento
 
@@ -774,6 +792,10 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 
 - Configuración recuperada y validada
 
+- Validaciones de la configuración congelada
+
+- Limitaciones metodológicas heredadas
+
 - Dataset de validación fuera de muestra
 
 - Auditorías de datos y disponibilidad temporal
@@ -801,6 +823,10 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 - Evaluación predictiva fuera de muestra
 
 - Estabilidad predictiva por régimen de mercado
+
+- Serie histórica de regímenes de mercado
+
+- Resultados por régimen acumulados, anuales y globales
 
 - Comparación predictiva SMART–DUMMY
 
@@ -930,6 +956,20 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 
 - E09_02_resultados_predictivos_OOS
 
+<a id="productos-complementarios-del-paquete-final"></a>
+
+### Productos complementarios del paquete final
+
+- metadatos_campos
+
+- metadatos_tablas
+
+- catalogo_artefactos
+
+- manifiesto_integridad
+
+- registro_experimento
+
 <a id="documentacion-y-trazabilidad"></a>
 
 ## Documentación y trazabilidad
@@ -938,13 +978,17 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 
 ### Documentación del proyecto
 
-- Memoria del TFM
+- Memoria del TFM (producto académico no publicado en el repositorio en la fecha del inventario)
 
 - Catálogo de hipótesis predictivas individuales
 
 - Glosario
 
 - Formulario
+
+- Universo de productos obtenidos
+
+- Documentación de instalación y utilización del repositorio
 
 - Arquitectura de datos y proceso de adquisición
 
@@ -954,7 +998,7 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 
 - Documentación de TFM_ETL_RawToClean
 
-- Documentación del motor_tfm
+- Documentación del TFM_datasets
 
 - Inventarios de instrumentos, características, relaciones y funciones
 
@@ -967,6 +1011,8 @@ Los archivos entregables exigidos por la guía del TFM y sus fichas se presentan
 ### Registros de reproducibilidad
 
 - Registros de experimentos
+
+- Registro maestro del experimento definitivo
 
 - Catálogos de artefactos
 
